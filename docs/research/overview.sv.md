@@ -11,7 +11,7 @@ Studien undersöker hur en geokodad adress kan bedömas som underlag för hämtn
 - Arbetsrapporten utgår från 24 kombinationer i en sanningstabell och tolv konstruerade positionsfall. Vid 95 procents konfidens godkände den strikta regeln två av sju negativa positionsfall. Enbart konfidens gav sex felaktiga godkännanden av sju.
 - Referenssamlingen omfattar 24 offentliga platser i Paris, Toronto, New York, Singapore, Casey, Kapstaden, Buenos Aires och Göteborg. Källor och användningsvillkor är dokumenterade. För fem besöksadresser saknas belagt postnummer, vilket utelämnas från jämförelsen av postnummer.
 - Det parade protokollet skickar motsvarande underlag för geokodning, ruttberäkning och restidsmatriser till båda gränssnitten. Tomma svar, saknade fält, misslyckade anrop och anrop som inte gjordes redovisas var för sig. Det dokumenterade körförsöket saknade åtkomstnyckeln och gav inga liveobservationer.
-- Enkätförhandsvisningen har fem utkastfrågor om användbarhet. Svar stannar på sidan och försvinner vid omladdning. Inga svar från deltagare har samlats in.
+- [Testkörningen](https://car-care-geo-research.vercel.app/study.html?lang=sv) innehåller två fiktiva uppgifter med fem frågor per uppgift och lokal export av syntetiska data för analysen. Inga svar från deltagare har samlats in.
 
 ## Material och körinstruktioner
 

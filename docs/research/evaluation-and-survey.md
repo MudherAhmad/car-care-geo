@@ -44,7 +44,7 @@ flowchart TD
  D --> I[Feasibility and dispatch rules]
  H --> I
 ```
-Proposed workflow only; not a claim of implementation.
+The diagram shows the proposed operational workflow. The [study rehearsal](https://car-care-geo-research.vercel.app/study.html?lang=en) illustrates address blocking and provisional pin review with two fictional locations. It produces no booking, Geoapify calls or transmitted answers.
 
 ## Publication safeguards
 Publish anonymized aggregate data, executable code, source licenses and limitations. Disclose sponsorship and AI assistance. No fabricated respondents, live results, acceptance or DOI. English master manuscript with reviewed translations; additional locales selected by audience and available reviewers.

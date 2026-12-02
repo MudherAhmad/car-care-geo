@@ -2,7 +2,7 @@
 
 **Mudher Ahmad, creator and developer.** [Open the public lab](https://car-care-geo-research.vercel.app).
 
-The browser lab renders an interactive policy comparison with two synthetic datasets, an accessible confusion table, normalized rates and JSON export. It also displays the frozen 24-location reference manifest. The English, Swedish and Arabic questionnaire preview leaves answers in page memory. It does not collect responses or contact Geoapify.
+The browser lab renders an interactive policy comparison with two synthetic datasets, an accessible confusion table, normalized rates and JSON export. It also displays the frozen 24-location reference manifest. The English, Swedish and Arabic questionnaire preview leaves answers in page memory. The [study rehearsal](https://car-care-geo-research.vercel.app/study.html?lang=en) runs two fictional tasks and exports synthetic records locally.
 
 ## Reproduce from the repository root
 
@@ -17,6 +17,14 @@ node scripts/research-spatial-benchmark.mjs
 ```
 
 Serve the `research-demo` directory with a static web server and open its root. Browser modules require HTTP rather than opening the HTML through the file protocol.
+
+Complete the fictional tasks, download the synthetic file, and generate aggregate output:
+
+```sh
+node scripts/research-survey.mjs car-care-geo-survey-synthetic.json
+```
+
+See the [study schema and analysis rules](../docs/research/survey-analysis-plan.md) for missing responses, paired comparisons and the steps for a future participant pilot.
 
 Using a dedicated research Geoapify key in `GEOAPIFY_API_KEY`, run:
 

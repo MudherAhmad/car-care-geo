@@ -5,6 +5,8 @@ import { evaluateParity, planTasks } from './research-parity.mjs';
 import { summarizeParity } from './research-summary.mjs';
 import { categories, evaluatePolicies } from '../research-demo/policies.mjs';
 import { locales } from '../research-demo/locales.mjs';
+import { scoreTrial, scenarioIds, studyLocales, trialLimitSeconds } from '../research-demo/study-config.mjs';
+import { summarizeSurvey } from './research-survey.mjs';
 
 const cases = JSON.parse(await readFile(new URL('../docs/research/data/public-facilities-v1.json', import.meta.url)));
 const noDelay = async () => {};
@@ -174,4 +176,78 @@ test('paired summary counts absent requests and missing evidence separately', ()
   assert.deepEqual(report.all.matrix.roadCosts.pairedDurationSecondsDelta, { n: 1, median: 2, p90: 2 });
   assert.deepEqual(report.all.routing.roadCosts.pairedDurationSecondsDelta, { n: 0, median: null, p90: null });
   assert.throws(() => summarizeParity({ ...run, results: [...run.results, run.results[0]] }, manifest), /duplicate/);
+});
+
+test('study rehearsal uses the same scenario definitions and questionnaire in three languages', async () => {
+  const html = await readFile(new URL('../research-demo/study.html', import.meta.url), 'utf8');
+  const keys = [...html.matchAll(/data-copy="(.*?)"/g)].map(match => match[1]);
+  assert.deepEqual(Object.keys(studyLocales), Object.keys(locales));
+  for (const text of Object.values(studyLocales)) {
+    assert.ok(keys.every(key => typeof text[key] === 'string'));
+    assert.deepEqual(Object.keys(text.scenarios), scenarioIds);
+    assert.ok(Object.values(text.scenarios).every(site => site.pins.length === 2));
+  }
+  assert.equal(scoreTrial('dock', 0, 7), 'correct');
+  assert.equal(scoreTrial('courtyard', 0, 10), 'incorrect');
+  assert.equal(scoreTrial('courtyard', null, 10), 'unresolved');
+  assert.equal(scoreTrial('courtyard', 1, trialLimitSeconds), 'timeout');
+});
+
+const trial = (workflow, outcome, seconds = 12) => ({
+  workflow, scenario: workflow === 'A' ? 'dock' : 'courtyard', outcome, seconds, assisted: null,
+  answers: { q1: 5, q2: 'na', q3: 3, q4: null, q5: 1 }
+});
+const person = (i, order, a, b, status = 'completed') => ({
+  code: String(i).padStart(12, '0'), locale: ['en', 'sv', 'ar'][i % 3], order, status,
+  trials: [...order].map(workflow => workflow === 'A' ? a : b).filter(Boolean)
+});
+
+test('survey report preserves paired uncertainty, sparse groups and missing denominators', () => {
+  const input = {
+    schemaVersion: 1,
+    dataset: 'synthetic',
+    participants: [
+      person(1, 'AB', trial('A', 'correct', 33), trial('B', 'correct', 30)),
+      person(2, 'BA', trial('A', 'correct', 10), trial('B', 'correct', 15)),
+      person(3, 'AB', trial('A', 'correct'), trial('B', 'incorrect')),
+      person(4, 'BA', trial('A', 'incorrect'), trial('B', 'correct')),
+      person(5, 'AB', trial('A', 'incorrect'), trial('B', 'correct')),
+      person(6, 'BA', trial('A', 'incorrect'), trial('B', 'incorrect')),
+      person(7, 'AB', trial('A', 'unresolved'), trial('B', 'correct')),
+      person(8, 'BA', null, trial('B', 'timeout', 90), 'started'),
+      person(9, 'BA', null, null, 'withdrawn'),
+      person(10, 'AB', null, null, 'enrolled')
+    ]
+  };
+  const report = summarizeSurvey(input);
+  assert.equal(report.dataset, 'synthetic');
+  assert.deepEqual(report.participantCounts, {
+    enrolled: 10, startedKnown: 8, completed: 7, withdrawn: 1, recordedPairs: 7, unpairedWithTrial: 1
+  });
+  assert.deepEqual(report.primary.counts, { both: 2, aOnly: 1, bOnly: 2, neither: 1 });
+  assert.equal(report.primary.pairedRiskDifferenceBMinusA.estimate, 1 / 6);
+  assert.equal(report.primary.exploratoryExactMcNemarP, 1);
+  assert.equal(report.sensitivity.pairedRiskDifferenceBMinusA.n, 7);
+  assert.ok(Math.abs(report.sensitivity.exploratoryExactMcNemarP - 0.625) < 1e-12);
+  assert.deepEqual(report.pairedMedianTimeSecondsBMinusA, { n: 2, estimate: 1, percentile95: [-3, 5] });
+  assert.equal(report.workflows.B.outcomes.timeout, 1);
+  assert.equal(report.workflows.B.itemCounts.q2.na, 8);
+  assert.equal(report.workflows.B.itemCounts.q4.missing, 8);
+  assert.equal(report.workflows.B.itemApplicableDenominator.q2, 0);
+  assert.equal(report.workflows.B.itemApplicableDenominator.q5, 8);
+  assert.deepEqual(report.exploratory.locale, { suppressed: true, groups: [] });
+  assert.deepEqual(report.exploratory.order, { suppressed: true, groups: [] });
+  assert.equal(JSON.stringify(report).includes(input.participants[0].code), false);
+  assert.deepEqual(summarizeSurvey(input), report);
+});
+
+test('survey input rejects unexpected identity fields, duplicate codes and mismatched workflow order', () => {
+  const row = person(1, 'AB', trial('A', 'unresolved'), trial('B', 'correct'));
+  const dataset = participants => ({ schemaVersion: 1, dataset: 'synthetic', participants });
+  assert.throws(() => summarizeSurvey(dataset([{ ...row, name: 'test' }])), /unexpected field/);
+  assert.throws(() => summarizeSurvey(dataset([row, row])), /Invalid code/);
+  assert.throws(() => summarizeSurvey(dataset([{ ...row, order: 'BA' }])), /trial order/);
+  const report = summarizeSurvey(dataset([]));
+  assert.equal(report.primary.pairedRiskDifferenceBMinusA.estimate, null);
+  assert.equal(report.sensitivity.exploratoryExactMcNemarP, null);
 });

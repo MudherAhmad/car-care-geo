@@ -11,7 +11,7 @@ The study asks whether a geocoded address can be trusted as pickup evidence and 
 - The working paper documents two executable datasets, 24 truth-table combinations and 12 authored coordinate cases. At the 95% threshold, the strict rule falsely accepted 2 of 7 negative coordinate cases, compared with 6 of 7 under confidence alone.
 - The reference manifest contains 24 public locations across Paris, Toronto, New York, Singapore, Casey, Cape Town, Buenos Aires and Gothenburg. It records publisher data and terms, and the five unavailable visit postcodes are excluded from postcode comparisons.
 - The paired protocol calls geocoding, routing and route matrices with equivalent input on both interfaces. It reports empty results, missing fields, failed requests and unattempted cases separately. No live comparison observations are available from the documented credential-blocked run.
-- The interactive questionnaire contains five draft usability items. Preview answers remain in the page and are discarded on reload. No participant responses have been collected.
+- The [study rehearsal](https://car-care-geo-research.vercel.app/study.html?lang=en) runs two fictional tasks, asks five usability questions per task and exports a local synthetic file for the statistical analysis. No participant responses have been collected.
 
 ## Reproduce and inspect
 

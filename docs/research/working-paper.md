@@ -55,6 +55,10 @@ The strict policy's zero false accepts in the truth table follow from the labels
 
 The test run stopped before calling Geoapify because its GitHub Actions environment did not receive the research credential. There are no live parity or accuracy observations from this attempt. Mocked contract tests and the synthetic studies completed successfully. No human-subject responses have been collected. [Verification record](verification.md).
 
+### Usability rehearsal
+
+The browser rehearsal runs two fictional failed-address tasks, presents five questions after each task in the selected language and exports records marked synthetic. The analysis program verifies input structure, reports paired completion and missing outcomes, and counts item categories with explicit denominators. Selection of the designated pickup point scores a correct provisional location. The interface preserves its pending-review status. [Survey analysis and reproduction](survey-analysis-plan.md).
+
 ## 5. Discussion
 
 Component evidence can prevent accepting an unrelated address, while geographic provenance and spatial checks help explain remaining error. If a candidate cannot be verified, a user-selected pin can capture a proposed location for review. The pin's review status must accompany it into any operational system. In dispatch, the route matrix supplies estimated travel times after application eligibility checks. Null cells remain unknown and do not become zero-cost routes.

@@ -49,6 +49,10 @@ Resultat vid 0,95 konfidens:
 
 Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen. I positionsfallen avvisade den strikta regeln ytterligare ett korrekt fall. Två felaktiga fall med matchande adressdelar och giltiga men förskjutna koordinater godkändes fortfarande. GitHub Actions fick ingen forskningsnyckel vid det dokumenterade körförsöket. Den körningen producerade inga anrop till Geoapify och inga liveobservationer. Enkätförhandsvisningen samlar inte in svar. [Verifieringsprotokoll](verification.md).
 
+### Testkörning av användbarhetsstudien
+
+Testkörningen i webbläsaren innehåller två fiktiva uppgifter med adresser som inte går att verifiera. Fem frågor visas efter varje uppgift på valt språk. Exporten märks som syntetisk. Analysprogrammet kontrollerar formatet och redovisar parade utfall och saknade värden samt antalet svar per kategori med uttryckliga nämnare. En markering på avsedd plats räknas som korrekt preliminärt underlag. Platsen väntar fortfarande på granskning. [Enkätanalys och körinstruktioner](survey-analysis-plan.md).
+
 ## 5. Tolkning och nästa studie
 
 Ett adressfält kan stödja att rätt plats har identifierats. Det ger begränsad information om var ett fordon kan stanna. Vid osäkerhet kan en markerad plats sparas för granskning, men statusen måste följa platsen till den som fattar beslutet. Saknade restidsvärden måste förbli okända.

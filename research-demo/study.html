@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-only rehearsal for the Car Care Geo usability study.">
+  <title>Car Care Geo | Study rehearsal</title>
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="study.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" id="back" data-copy="back" href="./">Research Lab</a>
+      <label class="locale" for="lang"><span data-copy="language">Language</span>
+        <select id="lang">
+          <option value="en" lang="en">English</option>
+          <option value="sv" lang="sv">Svenska</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+      </label>
+    </div>
+    <div class="wrap intro">
+      <h1 data-copy="title">Address recovery study rehearsal</h1>
+      <p data-copy="intro">Try both workflows with fictional sites.</p>
+    </div>
+  </header>
+  <main class="wrap study">
+    <section aria-labelledby="studyHeading">
+      <h2 id="studyHeading" tabindex="-1" data-copy="start">Start rehearsal</h2>
+      <form id="setup">
+        <div class="controls">
+          <label for="order"><span data-copy="order">Workflow order</span>
+            <select id="order" dir="ltr"><option>AB</option><option>BA</option></select>
+          </label>
+          <label for="firstSite"><span data-copy="firstSite">First fictional site</span>
+            <select id="firstSite"></select>
+          </label>
+        </div>
+        <p><button type="submit" data-copy="start">Start rehearsal</button></p>
+      </form>
+      <div id="task" hidden>
+        <p id="objective"></p>
+        <p id="instruction" class="note"></p>
+        <form id="taskForm"></form>
+      </div>
+      <form id="followup" hidden>
+        <p id="taskStatus" class="note"></p>
+        <div id="taskQuestions"></div>
+        <p><button id="save" type="submit">Save and continue</button></p>
+      </form>
+      <div id="complete" hidden>
+        <p data-copy="finalNote"></p>
+        <div class="study-actions">
+          <button type="button" id="export" data-copy="download">Download synthetic JSON</button>
+          <button type="button" id="restart" class="secondary" data-copy="restart">Start another rehearsal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

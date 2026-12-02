@@ -1,5 +1,6 @@
 import { categories, evaluatePolicies } from './policies.mjs';
 import { locales } from './locales.mjs';
+import { questionFields } from './questionnaire.mjs';
 
 const element = id => document.getElementById(id);
 const language = element('lang');
@@ -15,23 +16,6 @@ function node(tag, value) {
   const item = document.createElement(tag);
   if (value !== undefined) item.textContent = value;
   return item;
-}
-
-function renderSurvey(text, format) {
-  const previous = [...questions.querySelectorAll('select')].map(select => select.value);
-  questions.replaceChildren(...text.questions.map((question, index) => {
-    const wrapper = node('label');
-    wrapper.className = 'question';
-    wrapper.append(node('span', question));
-    const select = node('select');
-    select.append(new Option(text.choose, ''));
-    text.scale.forEach((label, i) => select.append(new Option(
-      i === 5 ? label : format.format(i + 1) + ' · ' + label, i === 5 ? 'na' : String(i + 1)
-    )));
-    select.value = previous[index] ?? '';
-    wrapper.append(select);
-    return wrapper;
-  }));
 }
 
 function readAnalysis() {
@@ -123,7 +107,9 @@ function changeLanguage() {
   for (const [id, label] of Object.entries(text.labels)) element(id).textContent = label;
   element('paperLink').href = researchDocs + (lang === 'en' ? 'working-paper.md' : 'working-paper.' + lang + '.md');
   element('overviewLink').href = researchDocs + 'overview.' + lang + '.md';
-  renderSurvey(text, new Intl.NumberFormat(lang));
+  element('studyLink').href = './study.html?lang=' + lang;
+  const previous = [...questions.querySelectorAll('select')].map(select => select.value);
+  questions.replaceChildren(...questionFields(text, lang, previous));
   renderResults();
   renderCoverage();
 }
