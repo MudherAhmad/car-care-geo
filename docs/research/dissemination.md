@@ -1,0 +1,31 @@
+# Dissemination and CV
+
+Mudher Ahmad · 2026-12-02
+
+## Technical article
+
+[Article source](technical-article.md). The same text can be posted on DEV and imported into Medium with the first published URL as canonical. The repository copy carries draft front matter. The byline, repository, lab, disclosures and quantitative claims can be checked against the public evidence. External publication needs the author's authenticated accounts. An editor or platform may require a personal acceptance step.
+
+## Zenodo deposit package
+
+- Title — Car Care Geo Research Lab.
+- Creator — Mudher Ahmad. Add only a verified affiliation and ORCID if one is available.
+- Resource type — Software. Describe the markdown manuscript as a working paper and identify the frozen sample and outputs as supporting research artifacts.
+- Software license — MIT. Retain the accompanying source-specific data terms and attributions. Do not select one blanket license for third-party data.
+- Keywords — geocoding, geospatial quality, mobility, route matrix, uncertainty, geographic information systems, Model Context Protocol.
+- Related identifiers — public repository, immutable Git commit, public lab and any verified technical article URLs.
+- Files — export the exact reviewed research revision, manuscript, reference manifest and data source notices, and verified output summaries. Preserve the competition baseline separately.
+- A draft DOI is a reservation; Zenodo registers it after publication. Record the version DOI from the published landing page. [Zenodo deposit guide](https://help.zenodo.org/docs/deposit/create-new-upload/).
+
+## Conference fit
+
+| Venue | Official evidence and submission preparation |
+|---|---|
+| AGILE 2027, Lund, 21–24 June 2027 | Fit for geographic data uncertainty and reproducible application studies. The full paper deadline is 10 January and the short paper/poster deadline is 12 February 2027. Confirm category eligibility, page limits, template, anonymization and registration cost directly in the current call before submission. [AGILE call](https://www.agile-online.org/conference-2027/call-for-papers-2027/call-for-papers-2027) |
+| GIScience 2027, Tongji University, Shanghai | Full paper 29 January, short paper 2 April, demos/abstracts 14 May 2027 (AoE). The demo track requests a two-page extended abstract with visuals and recommends a video. Use the organizer's LIPIcs instructions for proceedings tracks and review anonymization requirements. Registration fees and the demo submission link are listed as TBA. [GIScience call](https://geods.github.io/GIScience2027/) |
+
+The [demo submission draft](conference-demo.md) focuses on implemented and reproducible functionality. It carries no submission or acceptance claim.
+
+## CV-ready entry
+
+**Car Care Geo — Creator and developer, 2026** · Open-source geospatial reference implementation for vehicle-care mobility. Built structured address validation, road routing and Route Matrix dispatch recommendations with Geoapify. Developed an English, Swedish and Arabic research explorer with reproducible synthetic benchmarks, a documented three-city reference pilot and an inspectable REST/MCP evaluation harness. The project was featured among eleven completed projects in Geoapify's Open Geospatial Program Batch #2. [GitHub](https://github.com/MudherAhmad/car-care-geo) · [Research Lab](https://car-care-geo-research.vercel.app) · [Geoapify feature](https://www.geoapify.com/open-geospatial-program-batch-2-ai-geospatial-projects-openapi-mcp/).

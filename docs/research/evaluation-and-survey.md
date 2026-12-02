@@ -48,3 +48,7 @@ Proposed workflow only; not a claim of implementation.
 
 ## Publication safeguards
 Publish anonymized aggregate data, executable code, source licenses and limitations. Disclose sponsorship and AI assistance. No fabricated respondents, live results, acceptance or DOI. English master manuscript with reviewed translations; additional locales selected by audience and available reviewers.
+
+## Analysis specification
+
+The [survey study analysis plan](survey-analysis-plan.md) defines outcomes, counterbalancing, missing-data handling and feasible summaries.

@@ -1,7 +1,7 @@
 # International reference data register
 Mudher Ahmad | 2026-12-02 | AI-assisted working draft
 
-Candidate sources only; no datasets downloaded or licensed for this project yet. Primary-source license and lineage review required before sampling.
+The [public facility pilot](data/README.md) records the verified acquisition, reuse terms and limitations for three selected sources. The remaining candidates below require separate license and lineage review.
 
 | Country | Candidate dataset | Publisher portal |
 |---|---|---|
@@ -22,4 +22,4 @@ Candidate sources only; no datasets downloaded or licensed for this project yet.
 
 Discovery sources: https://github.com/openaddresses/openaddresses ; https://opengeocode.com/docs/benchmarks/ ; https://www.technicalgis.com/data-sources/theme/cadastre/ ; https://spaw.co/tools/address-checker/sources . Secondary catalogues are not license authority or evidence of independent ground truth.
 
-Acceptance checklist: official download URL, dataset version, retrieval date, checksum, licence text, attribution, CRS, coordinate semantics, reference precision, public facility status, address-component completeness, lineage overlap with evaluated provider. Exclude private customer data. Document all exclusions, sample without replacement using a fixed seed, freeze manifest before live runs. Report source overlap as a limitation; coordinate agreement alone is not address identity. Do not infer nationwide accuracy from convenience sampling. No samples accepted yet.
+Acceptance checklist: official download URL, dataset version, retrieval date, checksum, licence text, attribution, CRS, coordinate semantics, reference precision, public facility status, address-component completeness, lineage overlap with evaluated provider. Exclude private customer data. Document all exclusions, sample without replacement using a fixed seed, freeze manifest before live runs. Report source overlap as a limitation; coordinate agreement alone is not address identity. Do not infer nationwide accuracy from convenience sampling.

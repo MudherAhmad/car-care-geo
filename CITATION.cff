@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the matching research revision and the applicable reference data sources."
+title: Car Care Geo Research Lab
+type: software
+authors:
+  - given-names: Mudher
+    family-names: Ahmad
+repository-code: "https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2"
+url: "https://car-care-geo-research.vercel.app"
+license: MIT
+keywords:
+  - geocoding
+  - route matrix
+  - geospatial uncertainty
+  - mobility
+  - Model Context Protocol
