@@ -50,3 +50,5 @@ GitHub published [research-v2.0.0](https://github.com/MudherAhmad/car-care-geo/r
 ## Working paper deposit files
 
 The English, Swedish and right-to-left Arabic working-paper PDFs each contain three pages, the synthetic result table, author and AI-use disclosures, and five DOI links to cited studies. All nine rendered pages were inspected. The nine research checks passed after the accompanying reference updates. The [publication dossier](dissemination.md) records the publisher requirements and the separate manuscript and software deposit fields. A fresh authenticated check still found no Geoapify research secret in GitHub Actions.
+
+The public [research-v2.0.1 prerelease](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.1) points to `fa65a4cdde0a85b10495b54e36e201d5147677d6`. Anonymous HTTPS downloads of all three working papers and the separate GIScience demo PDF returned HTTP 200 and matched the release's SHA-256 digests. The release preserves the existing software snapshot and provides the PDFs for deposit. No external DOI or submission receipt was observed.
