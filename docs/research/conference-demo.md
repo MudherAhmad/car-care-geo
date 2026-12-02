@@ -31,4 +31,4 @@ The demonstration illustrates evaluation failure modes and reproducible evidence
 
 ## Materials
 
-[Public lab](https://car-care-geo-research.vercel.app) · [Research branch and reproducibility materials](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2).
+[Two-page extended abstract with figures (PDF)](../../output/pdf/Car-Care-Geo-GIScience-2027-demo.pdf) · [Public lab](https://car-care-geo-research.vercel.app) · [Research branch and reproducibility materials](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2).

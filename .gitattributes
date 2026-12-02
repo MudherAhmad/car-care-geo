@@ -4,3 +4,4 @@
 *.ts text eol=lf
 *.js text eol=lf
 *.env.example text eol=lf
+*.pdf binary

@@ -15,3 +15,16 @@ Date: 2026-12-02. Scope: the public research branch and dedicated Vercel project
 Reference manifest SHA-256: `FC9070F823F0C18C5E6ABB6196F32873A39C89F3C0B22D066654B6C24FC6CFAE`. See [source snapshot hashes and terms](data/README.md).
 
 Public Vercel deployment: `dpl_4KRDokGaR6cQuGg1fPj7c7ZDzV2F` (READY). Static source: `e276d048d2ebb18de7a4623fe7bedfe72d727b43`.
+
+## Expanded reference release
+
+| Check | Observed outcome |
+|---|---|
+| Static source | `529f89a11f31488728886b3cca0cd10e6b218d86`. [GitHub Actions run 46906055202](https://github.com/MudherAhmad/car-care-geo/actions/runs/46906055202) passed the offline workflow. Local verification passed 16 application tests, five research checks, the TypeScript build and tracked/history key checks. |
+| Reference data | The reproducible v2 manifest contains 24 public facilities across eight study areas. Five missing postcodes use explicit null values. The [source register](data/README.md) records publisher files, SHA-256 values, source terms, coordinate methods and exclusions. Period and location coverage are purposive. |
+| Anonymous research hosting | Vercel deployment `dpl_Fr5Y3fbG3z8UDtYDyg3MLBC5QjrV` reached READY and the [research alias](https://car-care-geo-research.vercel.app/) resolved to it. Direct unauthenticated requests returned 200 and byte-for-byte matches for the HTML, CSS, three JavaScript modules and v2 JSON. Each of the three locale URLs returned the same verified HTML. |
+| Browser checks | Chrome displayed localized reference sections and paper links in Arabic, Swedish and English on the public alias. Local Chrome also exercised the public-reference region selector and downloaded the synthetic analysis JSON. The questionnaire is a local preview with no collected responses. |
+| Live protocol | The expanded protocol defines 24 geocoding, eight routing and eight route-matrix pairs. Authenticated GitHub metadata showed neither expected Geoapify repository secret and listed no repository environments. The Geoapify project dashboard required sign-in. No paired live result or credit usage was measured. |
+| Science communication | The [GIScience 2027 demo material](conference-demo.md) includes a verified two-page PDF with two figures. The organizer's demo submission link was pending. External article publication and DOI registration still depend on authenticated author access. |
+
+Reference manifest v2 SHA-256: `10FE8B300BC4344995BA312B38E5FD4E234E809C682187BD48264BFEE80F4176`.
