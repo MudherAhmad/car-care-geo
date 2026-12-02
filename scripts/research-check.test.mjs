@@ -14,11 +14,11 @@ const candidate = {
   result_type: 'building', rank: { confidence: .98 }
 };
 
-test('synthetic analysis matches prior 95% case counts', () => {
+test('synthetic analysis matches prior 95% case counts', async () => {
   const counts = dataset => evaluatePolicies(dataset, .95).results.map(row => categories.map(key => row[key]));
   assert.deepEqual(counts('truth'), [[2, 6, 12, 4], [2, 0, 18, 4]]);
   assert.deepEqual(counts('coordinate'), [[4, 6, 1, 1], [3, 2, 5, 2]]);
-  const html = awaitableHtml;
+  const html = await readFile(new URL('../research-demo/index.html', import.meta.url), 'utf8');
   for (const locale of Object.values(locales)) {
     assert.equal(locale.questions.length, 5);
     assert.equal(locale.scale.length, 6);
@@ -26,7 +26,6 @@ test('synthetic analysis matches prior 95% case counts', () => {
   }
 });
 
-const awaitableHtml = await readFile(new URL('../research-demo/index.html', import.meta.url), 'utf8');
 
 test('paired requests preserve parameter and axis order and normalize structured results', async () => {
   let mcpGeocodes = 0;
