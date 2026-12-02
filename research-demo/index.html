@@ -52,10 +52,24 @@
             <th id="fp" scope="col">Wrong accepts</th>
             <th id="tn" scope="col">Correct rejects</th>
             <th id="fn" scope="col">Wrong rejects</th>
+            <th id="accuracy" scope="col">Correct decisions</th>
+            <th id="falseAcceptance" scope="col">Wrong accepts among negatives</th>
           </tr></thead>
           <tbody id="results"></tbody>
         </table>
       </div>
+    </section>
+    <section aria-labelledby="referenceTitle">
+      <h2 id="referenceTitle">Reference coverage</h2>
+      <p id="referenceNote" class="note"></p>
+      <div id="referenceCoverage" class="coverage" aria-live="polite"></div>
+      <details id="referenceDetails" hidden>
+        <summary id="referenceList">Public reference facilities</summary>
+        <label class="reference-filter" for="referenceArea"><span id="referenceFilter">Study area</span>
+          <select id="referenceArea"></select>
+        </label>
+        <ul class="reference-list" id="facilities"></ul>
+      </details>
     </section>
     <div class="grid">
       <section aria-labelledby="surveyTitle">
@@ -68,6 +82,7 @@
         <p class="byline">Mudher Ahmad</p>
         <ul class="links">
           <li><a id="paperLink" href="https://github.com/MudherAhmad/car-care-geo/blob/research/geo-intelligence-v2/docs/research/working-paper.md">Working paper</a></li>
+          <li><a id="overviewLink" href="https://github.com/MudherAhmad/car-care-geo/blob/research/geo-intelligence-v2/docs/research/overview.en.md">Research overview</a></li>
           <li><a id="sourceLink" href="https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2/docs/research/data">Reference data and terms</a></li>
           <li><a id="methodLink" href="https://github.com/MudherAhmad/car-care-geo/blob/research/geo-intelligence-v2/docs/research/evaluation-and-survey.md">Evaluation protocol</a></li>
         </ul>

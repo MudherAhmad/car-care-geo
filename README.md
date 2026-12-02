@@ -1,5 +1,7 @@
 # Car Care Geo
 
+The research branch includes the [public lab](https://car-care-geo-research.vercel.app), working papers in [English](docs/research/working-paper.md), [Arabic](docs/research/working-paper.ar.md) and [Swedish](docs/research/working-paper.sv.md), and the [benchmark and reference materials](research-demo/README.md).
+
 The geospatial capabilities in this reference implementation are powered by [Geoapify](https://www.geoapify.com/).
 
 **Open geospatial reference implementation for intelligent vehicle-care mobility using Geoapify.**

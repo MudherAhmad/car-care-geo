@@ -2,7 +2,7 @@
 
 Mudher Ahmad · 2026-12-02
 
-Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.md).
+Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.md). The [draft participant instructions](participant-guide.md) cover English, Swedish and Arabic.
 
 ## Design
 

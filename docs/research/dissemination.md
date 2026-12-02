@@ -4,7 +4,7 @@ Mudher Ahmad · 2026-12-02
 
 ## Technical article
 
-[Article source](technical-article.md). The same text can be posted on DEV and imported into Medium with the first published URL as canonical. The repository copy carries draft front matter. The byline, repository, lab, disclosures and quantitative claims can be checked against the public evidence. External publication needs the author's authenticated accounts. An editor or platform may require a personal acceptance step.
+Article drafts in [English](technical-article.md), [Swedish](technical-article.sv.md) and [Arabic](technical-article.ar.md). The first published URL can be used as canonical when cross-posting the equivalent language version. The byline, repository, lab, disclosures and quantitative claims can be checked against the public evidence. External publication needs the author's authenticated accounts. An editor or platform may require a personal acceptance step.
 
 ## Zenodo deposit package
 
@@ -14,7 +14,7 @@ Mudher Ahmad · 2026-12-02
 - Software license — MIT. Retain the accompanying source-specific data terms and attributions. Do not select one blanket license for third-party data.
 - Keywords — geocoding, geospatial quality, mobility, route matrix, uncertainty, geographic information systems, Model Context Protocol.
 - Related identifiers — public repository, immutable Git commit, public lab and any verified technical article URLs.
-- Files — export the exact reviewed research revision, manuscript, reference manifest and data source notices, and verified output summaries. Preserve the competition baseline separately.
+- Files — export the exact reviewed research revision, the three working-paper versions, the frozen v2 manifest and data source notices, and verified output summaries. Preserve the competition baseline separately.
 - A draft DOI is a reservation; Zenodo registers it after publication. Record the version DOI from the published landing page. [Zenodo deposit guide](https://help.zenodo.org/docs/deposit/create-new-upload/).
 
 ## Conference fit
@@ -28,4 +28,8 @@ The [demo submission draft](conference-demo.md) focuses on implemented and repro
 
 ## CV-ready entry
 
-**Car Care Geo — Creator and developer, 2026** · Open-source geospatial reference implementation for vehicle-care mobility. Built structured address validation, road routing and Route Matrix dispatch recommendations with Geoapify. Developed an English, Swedish and Arabic research explorer with reproducible synthetic benchmarks, a documented three-city reference pilot and an inspectable REST/MCP evaluation harness. The project was featured among eleven completed projects in Geoapify's Open Geospatial Program Batch #2. [GitHub](https://github.com/MudherAhmad/car-care-geo) · [Research Lab](https://car-care-geo-research.vercel.app) · [Geoapify feature](https://www.geoapify.com/open-geospatial-program-batch-2-ai-geospatial-projects-openapi-mcp/).
+**Car Care Geo — Creator and developer, 2026** · Open-source geospatial reference implementation for vehicle-care mobility. Built structured address validation, road routing and Route Matrix dispatch recommendations with Geoapify. Developed an English, Swedish and Arabic research explorer with reproducible synthetic benchmarks, a 24-site reference collection covering eight countries and an inspectable REST/MCP evaluation harness. The project was featured among eleven completed projects in Geoapify's Open Geospatial Program Batch #2. [GitHub](https://github.com/MudherAhmad/car-care-geo) · [Research Lab](https://car-care-geo-research.vercel.app) · [Geoapify feature](https://www.geoapify.com/open-geospatial-program-batch-2-ai-geospatial-projects-openapi-mcp/).
+
+**Car Care Geo — skapare och utvecklare, 2026** · Byggde en öppen referensimplementation för adresskontroll, ruttberäkning och förarrekommendationer med Geoapify. Tog fram ett forskningslabb på svenska, engelska och arabiska med reproducerbara syntetiska tester, 24 dokumenterade referensplatser i åtta länder och testkod för jämförelse av REST och MCP. Projektet presenterades bland elva slutförda bidrag till Geoapifys Open Geospatial Program Batch #2.
+
+**Car Care Geo — المؤسس والمطوّر، ٢٠٢٦** · طوّرت تطبيقًا مرجعيًا مفتوح المصدر للتحقق من العناوين وحساب المسارات وترتيب السائقين المؤهلين باستخدام Geoapify. طوّرت مختبرًا بالعربية والإنجليزية والسويدية يتضمن اختبارات اصطناعية قابلة لإعادة الإنتاج، و٢٤ موقعًا مرجعيًا موثقًا في ثماني دول، وأداة لمقارنة REST وMCP. أدرج Geoapify المشروع بين ١١ مشروعًا مكتملًا في الدفعة الثانية من برنامجه.

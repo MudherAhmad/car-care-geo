@@ -36,7 +36,7 @@ function candidates(data, reference) {
       postcode: reference.postcode, country_code: reference.country
     };
     const componentMatch = Object.fromEntries(Object.entries(fields).map(([field, expected]) => [
-      field, candidate[field] == null ? null : normalize(candidate[field]) === normalize(expected)
+      field, expected === null || candidate[field] == null ? null : normalize(candidate[field]) === normalize(expected)
     ]));
     return {
       pointValid: validPoint(candidate),
@@ -64,18 +64,36 @@ function matrix(data, count) {
   return rows.map(([cell]) => estimate(cell));
 }
 
-function validate(cases) {
-  if (!Array.isArray(cases) || cases.length < 1 || cases.length > 12) {
-    throw new Error('Provide one to twelve public reference cases');
+export function planTasks(cases) {
+  if (!Array.isArray(cases) || cases.length < 1 || cases.length > 24) {
+    throw new Error('Provide one to twenty-four public reference cases');
   }
   const ids = new Set();
+  const areas = new Map();
+  const tasks = [];
   for (const row of cases) {
-    if (!row || row.publicLocation !== true || !validPoint(row) || !/^[a-z]{2}$/.test(row.country) ||
-        !['id', 'street', 'houseNumber', 'city', 'postcode', 'source', 'license'].every(
+    if (!row || row.publicLocation !== true || !validPoint(row) || typeof row.country !== 'string' ||
+        !/^[a-z]{2}$/.test(row.country) ||
+        !['id', 'street', 'houseNumber', 'city', 'source', 'license'].every(
           field => typeof row[field] === 'string' && row[field].trim().length > 0
-        ) || ids.has(row.id)) throw new Error('Invalid public reference case');
+        ) || (row.postcode !== null && (typeof row.postcode !== 'string' || !row.postcode.trim())) ||
+        (row.area !== undefined && (typeof row.area !== 'string' || !row.area.trim())) ||
+        ids.has(row.id)) throw new Error('Invalid public reference case');
     ids.add(row.id);
+    const area = row.area ?? row.city;
+    const key = row.country + ':' + area;
+    const points = areas.get(key) ?? [];
+    if (points.length < 3) points.push(row);
+    areas.set(key, points);
+    tasks.push({ task: 'geocoding', country: row.country, area, rows: [row] });
   }
+  for (const [target, ...sources] of areas.values()) {
+    if (sources.length === 0) continue;
+    const context = { country: target.country, area: target.area ?? target.city };
+    tasks.push({ ...context, task: 'routing', rows: [sources[0], target] });
+    tasks.push({ ...context, task: 'matrix', rows: [...sources, target] });
+  }
+  return tasks;
 }
 
 function createClient(key, fetchImpl) {
@@ -181,7 +199,7 @@ async function readRpcResponse(response, id) {
 }
 
 export async function evaluateParity(cases, key, fetchImpl = fetch, pause = delay) {
-  validate(cases);
+  const planned = planTasks(cases);
   const client = createClient(key, fetchImpl);
   const results = [];
   let stopped = false;
@@ -213,41 +231,46 @@ export async function evaluateParity(cases, key, fetchImpl = fetch, pause = dela
     results.push({ task, ids, order, ...observations });
   }
 
-  for (const row of cases) {
+  for (const { task, rows } of planned) {
     if (stopped) break;
-    const address = { housenumber: row.houseNumber, street: row.street, city: row.city,
-      postcode: row.postcode, limit: 5, lang: 'en' };
-    await pair('geocoding', [row.id],
-      async () => candidates(await client.rest('/v1/geocode/search', {
-        ...address, filter: 'countrycode:' + row.country, format: 'json'
-      }), row),
-      async () => candidates(await client.call('geocode_structured_address', {
-        ...address, country_codes: [row.country]
-      }), row));
-  }
-
-  for (const city of new Set(cases.map(row => row.country + ':' + row.city))) {
-    if (stopped) break;
-    const [target, ...sources] = cases.filter(row => row.country + ':' + row.city === city).slice(0, 3);
-    if (!sources.length) continue;
-    const point = ({ lat, lon }) => ({ lat, lon });
-    const location = ({ lat, lon }) => ({ location: [lon, lat] });
-    const waypoints = [point(sources[0]), point(target)];
-    await pair('routing', [sources[0].id, target.id],
-      async () => estimate((await client.rest('/v1/routing', {
-        ...travel, waypoints: waypoints.map(({ lat, lon }) => [lat, lon].join(',')).join('|')
-      })).features?.[0]?.properties),
-      async () => estimate(await client.call('calculate_route', {
-        ...travel, waypoints, geometry_scope: 'none', include_instructions: false
-      })));
-    if (stopped) break;
-    await pair('matrix', [...sources.map(row => row.id), target.id],
-      async () => matrix(await client.rest('/v1/routematrix', {}, {
-        ...travel, sources: sources.map(location), targets: [location(target)]
-      }), sources.length),
-      async () => matrix(await client.call('calculate_route_matrix', {
-        ...travel, sources: sources.map(point), targets: [point(target)]
-      }), sources.length));
+    const ids = rows.map(row => row.id);
+    if (task === 'geocoding') {
+      const [row] = rows;
+      const address = { housenumber: row.houseNumber, street: row.street, city: row.city, limit: 5, lang: 'en' };
+      if (row.postcode !== null) address.postcode = row.postcode;
+      await pair(task, ids,
+        async () => candidates(await client.rest('/v1/geocode/search', {
+          ...address, filter: 'countrycode:' + row.country, format: 'json'
+        }), row),
+        async () => candidates(await client.call('geocode_structured_address', {
+          ...address, country_codes: [row.country]
+        }), row));
+    } else if (task === 'routing') {
+      const waypoints = rows.map(({ lat, lon }) => ({ lat, lon }));
+      await pair(task, ids,
+        async () => {
+          const route = await client.rest('/v1/routing', {
+            ...travel, waypoints: waypoints.map(({ lat, lon }) => [lat, lon].join(',')).join('|')
+          });
+          if (!Array.isArray(route?.features)) throw new EvaluationError('response-schema');
+          return estimate(route.features[0]?.properties);
+        },
+        async () => estimate(await client.call('calculate_route', {
+          ...travel, waypoints, geometry_scope: 'none', include_instructions: false
+        })));
+    } else {
+      const sources = rows.slice(0, -1);
+      const target = rows.at(-1);
+      const point = ({ lat, lon }) => ({ lat, lon });
+      const location = ({ lat, lon }) => ({ location: [lon, lat] });
+      await pair(task, ids,
+        async () => matrix(await client.rest('/v1/routematrix', {}, {
+          ...travel, sources: sources.map(location), targets: [location(target)]
+        }), sources.length),
+        async () => matrix(await client.call('calculate_route_matrix', {
+          ...travel, sources: sources.map(point), targets: [point(target)]
+        }), sources.length));
+    }
   }
   return { discovery, results };
 }

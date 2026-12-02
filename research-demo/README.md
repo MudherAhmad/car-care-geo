@@ -2,7 +2,7 @@
 
 **Mudher Ahmad, creator and developer.** [Open the public lab](https://car-care-geo-research.vercel.app).
 
-The browser lab renders an interactive policy comparison with two synthetic datasets, an accessible confusion table and JSON export. The English, Swedish and Arabic questionnaire preview leaves answers in page memory. It does not collect responses or contact Geoapify.
+The browser lab renders an interactive policy comparison with two synthetic datasets, an accessible confusion table, normalized rates and JSON export. It also displays the frozen 24-location reference manifest. The English, Swedish and Arabic questionnaire preview leaves answers in page memory. It does not collect responses or contact Geoapify.
 
 ## Reproduce from the repository root
 
@@ -21,14 +21,16 @@ Serve the `research-demo` directory with a static web server and open its root. 
 Using a dedicated research Geoapify key in `GEOAPIFY_API_KEY`, run:
 
 ```sh
-node scripts/research-parity.mjs docs/research/data/public-facilities-v1.json parity.json
+node scripts/research-parity.mjs research-demo/public-facilities-v2.json parity.json
+node scripts/research-summary.mjs parity.json research-demo/public-facilities-v2.json
 ```
 
-The runner accepts up to twelve public reference rows, never overwrites an output, and stops on quota or authorization rejection. For the committed ten-case dataset it plans ten paired geocodes, three paired routes and three paired matrices. A CI push whose last commit contains `[geo-live]` requests this single bounded pilot using the repository's `GEOAPIFY_RESEARCH_KEY` secret. Ordinary research branch pushes run only offline verification. Keep provider keys out of browser configuration, commits and logs.
+The runner accepts up to 24 public reference rows, never overwrites an output, and stops on quota or authorization rejection. The v2 plan has 24 paired geocodes, eight paired routes and eight paired matrices. A CI push whose last commit contains `[geo-live-v2]` requests this bounded pilot using the repository's `GEOAPIFY_RESEARCH_KEY` secret. Ordinary research branch pushes run offline verification. The summarizer checks the manifest hash and reconstructs planned tasks that were not attempted. It keeps empty results, missing fields, and unusable road estimates visible. Keep provider keys out of browser configuration, commits and logs.
 
 ## Research materials
 
-- [Research paper](../docs/research/working-paper.md)
+- Working paper in [English](../docs/research/working-paper.md), [Swedish](../docs/research/working-paper.sv.md) and [Arabic](../docs/research/working-paper.ar.md)
+- Research overview in [English](../docs/research/overview.en.md), [Swedish](../docs/research/overview.sv.md) and [Arabic](../docs/research/overview.ar.md)
 - [Literature review](../docs/research/literature-review.md)
 - [Geoapify Batch 2 review](../docs/research/batch-2-review.md)
 - [International data sources and terms](../docs/research/data/README.md)

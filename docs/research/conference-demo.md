@@ -8,7 +8,7 @@ Geocoding interfaces surface plausible candidates, confidence measures and coord
 
 ## System
 
-The public browser application allows attendees to select and sweep thresholds over a 24-case truth table and a 12-case authored spatial fixture set. Every change updates an accessible confusion table and stacked count bars. A JSON export preserves the current dataset, threshold, scope and outcome counts. The interface supports English, Swedish and right-to-left Arabic. The associated questionnaire preview leaves responses on the page. A separate public reference manifest documents a convenience sample of public venues in Paris, Toronto and New York and gives source licenses, postal components and coordinate semantics.
+The public browser application allows attendees to select and sweep thresholds over a 24-case truth table and a 12-case authored spatial fixture set. Each change updates an accessible confusion table and stacked count bars. A JSON export preserves the current dataset, threshold, scope and outcome counts. The interface supports English, Swedish and right-to-left Arabic. The associated questionnaire preview leaves responses on the page. A public reference browser exposes the 24-facility manifest and its eight study areas with links to publisher provenance.
 
 ## Demonstration sequence
 
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Scientific scope
 
-The demonstration illustrates evaluation failure modes and reproducible evidence, including tautological labels and wrong-coordinate candidates with matching components. Neither synthetic sample estimates field error rates. The public facility pilot is urban and convenience-based, with unknown on-site reference errors and potential upstream overlap. Route estimates require independent travel observations for a claim about forecast accuracy. Planned usability evaluation is distinct from this demonstration.
+The demonstration illustrates evaluation failure modes and reproducible evidence, including tautological labels and wrong-coordinate candidates with matching components. The synthetic samples describe authored cases. The public facility pilot is urban and suburban, with unknown on-site reference errors and potential upstream overlap. Route estimates require independent travel observations for a claim about forecast accuracy. Planned usability evaluation is distinct from this demonstration.
 
 ## Materials
 

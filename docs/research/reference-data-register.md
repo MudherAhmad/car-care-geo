@@ -1,7 +1,7 @@
 # International reference data register
 Mudher Ahmad | 2026-12-02 | AI-assisted working draft
 
-The [public facility pilot](data/README.md) records the verified acquisition, reuse terms and limitations for three selected sources. The remaining candidates below require separate license and lineage review.
+The [public facility pilot](data/README.md) records verified acquisitions, source-specific reuse terms and limitations for 24 sites across eight countries. The remaining candidates below require separate license and lineage review.
 
 | Country | Candidate dataset | Publisher portal |
 |---|---|---|

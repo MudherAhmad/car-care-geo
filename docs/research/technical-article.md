@@ -11,6 +11,8 @@ By Mudher Ahmad, creator and developer of Car Care Geo.
 
 ChatGPT drafted this article from the project materials and verified test evidence.
 
+[العربية](technical-article.ar.md) · [Svenska](technical-article.sv.md)
+
 A vehicle-care dispatcher needs both a usable address and an eligible driver. A geocoder can return HTTP 200 and a list of candidates while the intended pickup address is absent. If the application automatically takes the first coordinate, the route and ETA can be perfectly consistent with a different location.
 
 Car Care Geo started as a sanitized reference implementation for Geoapify's Open Geospatial Program Batch #2. It builds a structured address, checks the returned components, and consumes route and matrix estimates. Application-owned availability, capacity and authorization determine which drivers enter the comparison and whether anyone is assigned.
@@ -25,7 +27,7 @@ The other dataset is a 24-case truth table. There, component agreement and build
 
 Use structured fields for both REST Geocoding and MCP's structured-address tool. Keep country filter, language and candidate limit aligned. For routing and one-target matrices, use the same public inputs, travel mode, distance units and traffic setting. Alternate execution order to make fixed first-call effects easier to spot. Count missing components and failed calls explicitly before comparing distance and latency.
 
-The [reference manifest](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2/docs/research/data) contains ten public facilities across Paris, Toronto and New York. Its accompanying notes give sources and terms, and distinguish parcel coordinates from library points. A small distance to a reference is useful evidence of agreement. A site may have several entrances, and two systems may share an upstream data source. Neither fact is recoverable from a success code.
+The [reference manifest](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2/docs/research/data) contains 24 public facilities across eight study areas. Its notes identify terms, parcel or facility point semantics and cases with no verified postcode. A small distance to a reference is useful evidence of agreement. A site may have several entrances, and two systems may share an upstream data source. The live comparison is prepared and has yet to produce provider observations.
 
 ## Make the policy visible
 

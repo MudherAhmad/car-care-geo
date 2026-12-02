@@ -1,0 +1,60 @@
+# Tillförlitliga geografiska underlag för AI-stödd fordonsservice
+
+**Mudher Ahmad** · Car Care Geo / Car Care Sverige
+
+Arbetsrapport · 2 december 2026
+
+[English](working-paper.md) · [العربية](working-paper.ar.md)
+
+## Sammanfattning
+
+Vid fordonsservice med hämtning räcker ett lyckat geokodningsanrop inte som underlag för att godkänna en hämtplats. Car Care Geo skiljer mellan API-svar, adressens identitet, lägesöverensstämmelse och verksamhetens behörighetsregler. Vi jämför två godkännanderegler på två körbara, syntetiska datamängder. Vi beskriver också ett parat experiment med Geoapify REST och MCP för geokodning, ruttberäkning och restidsmatriser. Vid tröskeln 0,95 minskade antalet felaktiga godkännanden i tolv konstruerade positionsfall från sex till två av sju negativa fall. De två återstående felaktiga godkännandena hade överensstämmande adressdelar men förskjutna koordinater. En versionsbestämd referenssamling med 24 offentliga platser i åtta studieområden är förberedd för jämförelsen. Källornas lägesosäkerhet och möjliga överlapp begränsar tolkningen.
+
+## 1. Problem och forskningsfråga
+
+En felaktig koordinat kan ge en korrekt beräknad rutt till fel hämtplats. Restiden för en förare får operativ betydelse först sedan bokningssystemet har kontrollerat vilka förare som kan utföra uppdraget. Forskningsfrågan gäller hur fyra led kan undersökas var för sig: träffar från geokodningen, belägg i adressdelarna, överensstämmelse med en referenspunkt och verksamhetens beslut.
+
+Utgångspunkten var ett fall som författaren dokumenterade den 8 november 2026. Fyra framåtriktade geokodningsanrop gav HTTP 200 samt 5, 5, 2 respektive 5 kandidater. Ingen hade gatunamn som kunde matchas mot den avsedda gatan. Leverantören angav att gatan saknades i underlaget. Fallet har inte upprepats oberoende inom studien. Kundadressen och korrespondensen ingår inte i materialet.
+
+## 2. Tidigare forskning
+
+Studier av geokodning behandlar träffgrad, positionsfel och geografisk tilldelning som olika mått. Två system kan hitta samma adress och ändå returnera olika koordinater om det ena utgår från en fastighet och det andra från en gatuinterpolering. Nyare riktmärken för verkliga, oregelbundna adresser visar varför tomma svar och precision efter en träff behöver redovisas var för sig. Studier av geografiska agenter motiverar också loggning av de faktiska parametrarna, det utförda verktygsanropet och vilka fält som returneras. Inom ruttplanering måste tillgänglighet, kapacitet och tidsfönster bedömas separat från körtiden mellan två punkter. [Litteraturöversikt](literature-review.md) · [Granskning av de elva projekten](batch-2-review.md).
+
+## 3. Metod
+
+### Regler och syntetiska fall
+
+Den enkla regeln godkänner ett konfidensvärde på minst 0,95. Den strikta regeln kräver dessutom överensstämmande adressdelar, klassificering som byggnad och giltiga koordinater. Sanningstabellen korsar två tillstånd för adressmatchning, två för byggnadsklassificering och sex konfidensvärden. Referensutfallet i den tabellen bestäms av adressmatchning och byggnadsklassificering. De tolv positionsfallen har konstruerade referensutfall som satts oberoende av godkännanderegeln. Där ingår saknade eller förskjutna koordinater och ett positivt fall under tröskeln.
+
+### Referensplatser och parat protokoll
+
+Den utökade manifestfilen behåller tio platser från Paris, Toronto och New York och lägger till fjorton från Singapore, Casey, Kapstaden, Buenos Aires och Göteborg. Varje post knyter en offentlig adress till en publicerad punkt, en källa och dess användningsvillkor. Fem poster saknar ett tillräckligt belagt besökspostnummer. Båda gränssnitten får då samma strukturerade fält utan postnummer. Lägesavvikelsen beräknas som haversineavstånd till den publicerade punkten.
+
+Samma landfilter, högst fem adresskandidater och engelskt svar används för båda gränssnitten. Anropsordningen alterneras. Planen omfattar 24 geokodningspar, åtta ruttpar och åtta matrispar. Matriserna har ett mål och en eller två källpunkter. Båda gränssnitten får samma WGS 84-koordinater, metriska enheter och trafikmodell för fritt flöde. Upptäckt av MCP-verktygen tidsmäts separat. [Referensdata](data/README.md).
+
+### Statistik
+
+De syntetiska resultaten redovisas med råa tal och felaktiga godkännanden per negativt fall. Den planerade jämförelsen skiljer mellan uteblivna eller misslyckade anrop, tomma svar, tillgängliga adressfält och användbara kostnadsuppskattningar. För första kandidaten räknas överensstämmelse inom 25, 50 och 100 meter. Skillnader i tid och avstånd redovisas som MCP minus REST, med median och närmaste-rangens 90:e percentil för tillgängliga par. Uppskattningarna är deskriptiva för de valda platserna.
+
+## 4. Resultat
+
+Resultat vid 0,95 konfidens:
+
+| Datamängd | Regel | Rätt godkänd | Fel godkänd | Rätt avvisad | Fel avvisad |
+|---|---|---:|---:|---:|---:|
+| Sanningstabell, 24 fall | Enbart konfidens | 2 | 6 | 12 | 4 |
+| Sanningstabell, 24 fall | Strikt | 2 | 0 | 18 | 4 |
+| Positionsfall, 12 fall | Enbart konfidens | 4 | 6 | 1 | 1 |
+| Positionsfall, 12 fall | Strikt | 3 | 2 | 5 | 2 |
+
+Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen. I positionsfallen avvisade den strikta regeln ytterligare ett korrekt fall. Två felaktiga fall med matchande adressdelar och giltiga men förskjutna koordinater godkändes fortfarande. GitHub Actions fick ingen forskningsnyckel vid det dokumenterade körförsöket. Den körningen producerade inga anrop till Geoapify och inga liveobservationer. Enkätförhandsvisningen samlar inte in svar. [Verifieringsprotokoll](verification.md).
+
+## 5. Tolkning och nästa studie
+
+Ett adressfält kan stödja att rätt plats har identifierats. Det ger begränsad information om var ett fordon kan stanna. Vid osäkerhet kan en markerad plats sparas för granskning, men statusen måste följa platsen till den som fattar beslutet. Saknade restidsvärden måste förbli okända.
+
+Referensurvalet består av offentliga platser i stads- och förortsmiljö och adresser med latinskt skriftsystem. Källorna blandar adresspunkter, fastighetslägen och anläggningspunkter. Den franska adressbasen BAN kan överlappa leverantörens källor via OpenAddresses. När entré, angöringsplats och referenspunkt skiljer sig åt måste avstånden bedömas i sitt sammanhang. Resor med förutbestämda jämförelsemått behövs för att bedöma restidsprognoser. En framtida enkät behöver kontrollerade översättningar, informerat samtycke, motbalanserad uppgiftsordning och en förhandsbestämd analys. [Plan för enkätanalys](survey-analysis-plan.md).
+
+## 6. Reproducerbarhet och upplysningar
+
+Kod, data, tester och [den ursprungliga tävlingsversionen](https://github.com/MudherAhmad/car-care-geo/tree/4362f16a52070f6c9f8d1e646990daaa7f36875d) finns på GitHub. Geoapify stödde ursprungsprojektet genom Open Geospatial Program Batch #2. Leverantören genomförde inte den här utvärderingen. ChatGPT bistod med kod, research och text under Mudher Ahmads ledning. Arbetsrapporten är ännu inte sakkunniggranskad.

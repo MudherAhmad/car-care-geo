@@ -22,11 +22,14 @@ jobs:
           mkdir -p research-results
           node scripts/research-policy-benchmark.mjs > research-results/policy.json
           node scripts/research-spatial-benchmark.mjs > research-results/spatial.json
-      - name: Run bounded paired pilot
-        if: github.repository == 'MudherAhmad/car-care-geo' && contains(github.event.head_commit.message, '[geo-live]')
+      - name: Run bounded v2 paired pilot
+        if: github.repository == 'MudherAhmad/car-care-geo' && contains(github.event.head_commit.message, '[geo-live-v2]')
         env:
           GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_RESEARCH_KEY }}
-        run: node scripts/research-parity.mjs docs/research/data/public-facilities-v1.json research-results/parity.json
+        run: node scripts/research-parity.mjs research-demo/public-facilities-v2.json research-results/parity.json
+      - name: Summarize any live observations
+        if: always() && hashFiles('research-results/parity.json') != ''
+        run: node scripts/research-summary.mjs research-results/parity.json research-demo/public-facilities-v2.json > research-results/parity-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

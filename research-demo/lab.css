@@ -47,6 +47,13 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 td, th { text-align: start; padding: .55rem .6rem; border-block-end: 1px solid var(--line); }
 thead { background: #edf4ef; font-size: .88rem; }
 tbody th { font-weight: 600; }
+.coverage { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-block: 1rem; }
+.coverage > div { padding: .65rem; background: #edf4ef; border-radius: .4rem; display: grid; }
+.coverage strong { font-size: 1.15rem; }
+summary { cursor: pointer; color: var(--forest); font-weight: 650; }
+.reference-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block-start: .75rem; }
+.reference-list { display: grid; gap: .55rem; padding-inline-start: 1.2rem; }
+.reference-list small { display: block; color: var(--muted); }
 .question { margin-block: 1rem; }
 .question select { font-weight: 400; }
 .links { display: grid; gap: .6rem; padding-inline-start: 1.15rem; }
