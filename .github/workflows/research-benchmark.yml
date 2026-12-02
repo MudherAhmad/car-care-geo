@@ -1,0 +1,22 @@
+name: Research benchmarks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p research-results
+          node scripts/research-policy-benchmark.mjs > research-results/policy.json
+          node scripts/research-spatial-benchmark.mjs > research-results/spatial.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-research-results
+          path: research-results/
