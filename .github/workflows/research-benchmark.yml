@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -22,11 +22,17 @@ jobs:
           mkdir -p research-results
           node scripts/research-policy-benchmark.mjs > research-results/policy.json
           node scripts/research-spatial-benchmark.mjs > research-results/spatial.json
+          node scripts/research-parity.mjs --plan research-demo/public-facilities-v2.json > research-results/parity-plan.json
       - name: Run bounded v2 paired pilot
         if: github.repository == 'MudherAhmad/car-care-geo' && contains(github.event.head_commit.message, '[geo-live-v2]')
         env:
-          GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_RESEARCH_KEY }}
-        run: node scripts/research-parity.mjs research-demo/public-facilities-v2.json research-results/parity.json
+          GEOAPIFY_RESEARCH_KEY: ${{ secrets.GEOAPIFY_RESEARCH_KEY }}
+        run: |
+          if [ -z "$GEOAPIFY_RESEARCH_KEY" ]; then
+            echo "::error::Repository Actions secret GEOAPIFY_RESEARCH_KEY is unavailable. No Geoapify request was attempted."
+            exit 1
+          fi
+          node scripts/research-parity.mjs research-demo/public-facilities-v2.json research-results/parity.json
       - name: Summarize any live observations
         if: always() && hashFiles('research-results/parity.json') != ''
         run: node scripts/research-summary.mjs research-results/parity.json research-demo/public-facilities-v2.json > research-results/parity-summary.json

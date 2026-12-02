@@ -26,14 +26,22 @@ node scripts/research-survey.mjs car-care-geo-survey-synthetic.json
 
 See the [study schema and analysis rules](../docs/research/survey-analysis-plan.md) for missing responses, paired comparisons and the steps for a future participant pilot.
 
-Using a dedicated research Geoapify key in `GEOAPIFY_API_KEY`, run:
+Inspect the planned requests and baseline credit estimate without a credential or network access:
+
+```sh
+node scripts/research-parity.mjs --plan research-demo/public-facilities-v2.json
+```
+
+Using a dedicated research Geoapify key in `GEOAPIFY_RESEARCH_KEY`, run:
 
 ```sh
 node scripts/research-parity.mjs research-demo/public-facilities-v2.json parity.json
 node scripts/research-summary.mjs parity.json research-demo/public-facilities-v2.json
 ```
 
-The runner accepts up to 24 public reference rows, never overwrites an output, and stops on quota or authorization rejection. The v2 plan has 24 paired geocodes, eight paired routes and eight paired matrices. A CI push whose last commit contains `[geo-live-v2]` requests this bounded pilot using the repository's `GEOAPIFY_RESEARCH_KEY` secret. Ordinary research branch pushes run offline verification. The summarizer checks the manifest hash and reconstructs planned tasks that were not attempted. It keeps empty results, missing fields, and unusable road estimates visible. Keep provider keys out of browser configuration, commits and logs.
+The runner accepts up to 24 public reference rows, reserves a new result path before making requests, and stops on quota or authorization rejection. The v2 plan has 24 paired geocodes, eight paired routes and eight paired matrices, for 80 comparison requests plus MCP discovery. The 15 matrix cells per interface yield an estimated total of 94 base credits. Observed credits depend on Geoapify metering and any distance surcharges. [Geoapify MCP pricing](https://apidocs.geoapify.com/docs/mcp/#pricing) · [Matrix pricing](https://apidocs.geoapify.com/docs/routing/route-matrix/#pricing).
+
+A CI push whose last commit contains `[geo-live-v2]` requests this bounded pilot using the repository's `GEOAPIFY_RESEARCH_KEY` secret. Ordinary research branch pushes run offline verification and archive the request plan. The summarizer checks the manifest hash and reconstructs planned tasks that were not attempted. It keeps empty results, missing fields, and unusable road estimates visible. Keep provider keys out of browser configuration, commits and logs.
 
 ## Research materials
 

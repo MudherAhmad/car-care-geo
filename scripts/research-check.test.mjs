@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { evaluateParity, planTasks } from './research-parity.mjs';
+import { fileURLToPath } from 'node:url';
+import { evaluateParity, planTasks, summarizePlan } from './research-parity.mjs';
 import { summarizeParity } from './research-summary.mjs';
 import { categories, evaluatePolicies } from '../research-demo/policies.mjs';
 import { locales } from '../research-demo/locales.mjs';
@@ -147,6 +151,41 @@ test('expanded reference plan is bounded and retains explicit source coverage', 
   assert.equal(tasks.filter(row => row.task === 'matrix').length, 8);
   assert.equal(tasks.find(row => row.task === 'matrix' && row.country === 'se').rows.length, 2);
   assert.equal(tasks.find(row => row.task === 'matrix' && row.country === 'au').rows.length, 3);
+  assert.deepEqual(summarizePlan(expanded), {
+    plannedPairs: { geocoding: 24, routing: 8, matrix: 8 },
+    comparisonRequests: 80,
+    matrixCellsPerInterface: 15,
+    estimatedBaseCredits: 94
+  });
+});
+
+test('parity CLI plans offline and protects existing output before provider requests', async () => {
+  const script = fileURLToPath(new URL('./research-parity.mjs', import.meta.url));
+  const manifest = fileURLToPath(new URL('../research-demo/public-facilities-v2.json', import.meta.url));
+  const env = { ...process.env, GEOAPIFY_RESEARCH_KEY: '', GEOAPIFY_API_KEY: '' };
+  const networkGuard = 'data:text/javascript,globalThis.fetch=()=>process.exit(79)';
+  const args = ['--import', networkGuard, script];
+  const temp = await mkdtemp(join(tmpdir(), 'geo-parity-'));
+  const output = join(temp, 'existing.json');
+  try {
+    await writeFile(output, 'existing benchmark');
+    const plan = JSON.parse(execFileSync(process.execPath, [...args, '--plan', manifest], { env, encoding: 'utf8' }));
+    assert.equal(plan.mode, 'plan');
+    assert.equal(plan.comparisonRequests, 80);
+    const missing = spawnSync(process.execPath, [...args, manifest, output], { env, encoding: 'utf8' });
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /credential unavailable/);
+    const existing = spawnSync(process.execPath, [...args, manifest, output], {
+      env: { ...env, GEOAPIFY_RESEARCH_KEY: 'test-key' },
+      encoding: 'utf8'
+    });
+    assert.equal(existing.status, 1);
+    assert.match(existing.stderr, /EEXIST/);
+    assert.equal(await readFile(output, 'utf8'), 'existing benchmark');
+  } finally {
+    await unlink(output);
+    await rmdir(temp);
+  }
 });
 
 test('paired summary counts absent requests and missing evidence separately', () => {

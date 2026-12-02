@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { open, readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
@@ -94,6 +94,22 @@ export function planTasks(cases) {
     tasks.push({ ...context, task: 'matrix', rows: [...sources, target] });
   }
   return tasks;
+}
+
+export function summarizePlan(cases) {
+  const tasks = planTasks(cases);
+  const plannedPairs = { geocoding: 0, routing: 0, matrix: 0 };
+  let matrixCellsPerInterface = 0;
+  for (const { task, rows } of tasks) {
+    plannedPairs[task]++;
+    if (task === 'matrix') matrixCellsPerInterface += rows.length - 1;
+  }
+  return {
+    plannedPairs,
+    comparisonRequests: tasks.length * 2,
+    matrixCellsPerInterface,
+    estimatedBaseCredits: 2 * (plannedPairs.geocoding + plannedPairs.routing + matrixCellsPerInterface)
+  };
 }
 
 function createClient(key, fetchImpl) {
@@ -276,17 +292,31 @@ export async function evaluateParity(cases, key, fetchImpl = fetch, pause = dela
 }
 
 async function main() {
-  const [input, output] = process.argv.slice(2);
-  if (!input || !output || !process.env.GEOAPIFY_API_KEY?.trim()) {
-    throw new Error('Set research GEOAPIFY_API_KEY and pass an input and new output path');
+  const [first, second, ...extra] = process.argv.slice(2);
+  if (!first || !second || extra.length) {
+    throw new Error('Use --plan <manifest> or <manifest> <new-output>');
   }
-  const reference = await readFile(input);
-  const result = await evaluateParity(JSON.parse(reference), process.env.GEOAPIFY_API_KEY.trim());
-  await writeFile(output, JSON.stringify({
-    mode: 'live', timestamp: new Date().toISOString(),
-    referenceSha256: createHash('sha256').update(reference).digest('hex'),
-    creditsObserved: null, ...result
-  }, null, 2) + '\n', { flag: 'wx' });
+  const planOnly = first === '--plan';
+  const reference = await readFile(planOnly ? second : first);
+  const cases = JSON.parse(reference);
+  const referenceSha256 = createHash('sha256').update(reference).digest('hex');
+  if (planOnly) {
+    console.log(JSON.stringify({ mode: 'plan', referenceSha256, ...summarizePlan(cases) }, null, 2));
+    return;
+  }
+  const key = process.env.GEOAPIFY_RESEARCH_KEY?.trim() || process.env.GEOAPIFY_API_KEY?.trim();
+  if (!key) throw new Error('Geoapify research credential unavailable. No provider request was attempted.');
+  planTasks(cases);
+  const output = await open(second, 'wx');
+  let result;
+  try {
+    result = await evaluateParity(cases, key);
+    await output.writeFile(JSON.stringify({
+      mode: 'live', timestamp: new Date().toISOString(), referenceSha256, creditsObserved: null, ...result
+    }, null, 2) + '\n');
+  } finally {
+    await output.close();
+  }
   if (result.discovery.status !== 'ok' || result.results.some(row => (
     row.rest.status !== 'ok' || row.mcp.status !== 'ok'
   ))) process.exitCode = 1;
