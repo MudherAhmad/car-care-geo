@@ -8,6 +8,8 @@ Article drafts in [English](technical-article.md), [Swedish](technical-article.s
 
 ## Zenodo deposit package
 
+The [tagged GitHub research prerelease](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.0) supplies an exact source archive, a separate machine-readable comparison plan and recorded SHA-256 digests. It is the prepared version for deposit. A related identifier can point to the tag and its source commit.
+
 - Title — Car Care Geo Research Lab.
 - Creator — Mudher Ahmad. Add only a verified affiliation and ORCID if one is available.
 - Resource type — Software. Describe the markdown manuscript as a working paper and identify the frozen sample and outputs as supporting research artifacts.
