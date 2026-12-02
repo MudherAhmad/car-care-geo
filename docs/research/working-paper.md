@@ -68,3 +68,17 @@ The public sample is urban or suburban and uses Latin-script addresses. France's
 ## 6. Reproducibility and disclosures
 
 The [research branch](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2) contains the fixtures, public manifest, test harness and analysis. The [original competition revision](https://github.com/MudherAhmad/car-care-geo/tree/4362f16a52070f6c9f8d1e646990daaa7f36875d) identifies the baseline. Geoapify supported the original project through the Open Geospatial Program Batch #2. The sponsor did not perform this evaluation. ChatGPT assisted with research, implementation and drafting under Mudher Ahmad's direction. This working paper has not undergone peer review.
+
+## Selected references
+
+Cayo and Talbot (2003) and Zandbergen (2009) inform the treatment of positional uncertainty. Solomon (1987) motivates separating scheduling feasibility from road costs. Bland and Altman (1986) motivate paired differences, while Beaton and colleagues (2000) inform the proposed translation checks.
+
+Cayo, M. R., and Talbot, T. O. (2003). Positional error in automated geocoding of residential addresses. *International Journal of Health Geographics*, 2, 10. [DOI](https://doi.org/10.1186/1476-072X-2-10).
+
+Zandbergen, P. A. (2009). Geocoding quality and implications for spatial analysis. *Geography Compass*, 3(2), 647-680. [DOI](https://doi.org/10.1111/j.1749-8198.2008.00205.x).
+
+Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research*, 35(2), 254-265. [DOI](https://doi.org/10.1287/opre.35.2.254).
+
+Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8).
+
+Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014).

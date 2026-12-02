@@ -61,4 +61,18 @@
 
 ## ٦. إعادة الإنتاج والإفصاح
 
-تتوفر الشفرة والبيانات والاختبارات على GitHub، إلى جانب [مرجع المشاركة الأصلية](https://github.com/MudherAhmad/car-care-geo/tree/4362f16a52070f6c9f8d1e646990daaa7f36875d). دعم Geoapify المشروع الأصلي ضمن الدفعة الثانية من برنامجه، ولم ينفّذ هذا التقييم. ساعد ChatGPT في البحث والبرمجة والصياغة بإشراف Mudher Ahmad. هذه ورقة عمل لم تخضع للتحكيم العلمي.
+تتوفر الشفرة والبيانات والاختبارات ومواد المشاركة الأصلية على GitHub. دعم Geoapify المشروع الأصلي ضمن الدفعة الثانية من برنامجه، ولم ينفّذ هذا التقييم. ساعد ChatGPT في البحث والبرمجة والصياغة بإشراف Mudher Ahmad. هذه ورقة عمل لم تخضع للتحكيم العلمي. [مرجع المشاركة الأصلية](https://github.com/MudherAhmad/car-care-geo/tree/4362f16a52070f6c9f8d1e646990daaa7f36875d).
+
+## مراجع مختارة
+
+استند تناول خطأ الإحداثيات إلى أعمال Cayo وTalbot (٢٠٠٣) وZandbergen (٢٠٠٩). واستند الفصل بين إمكان الجدولة وكلفة المسار إلى Solomon (١٩٨٧). وأفاد عمل Bland وAltman (١٩٨٦) في اختيار الفروق المزدوجة، وعمل Beaton وزملائه (٢٠٠٠) في تخطيط مراجعة الترجمة.
+
+Cayo, M. R., and Talbot, T. O. (2003). Positional error in automated geocoding of residential addresses. *International Journal of Health Geographics*, 2, 10. [DOI](https://doi.org/10.1186/1476-072X-2-10).
+
+Zandbergen, P. A. (2009). Geocoding quality and implications for spatial analysis. *Geography Compass*, 3(2), 647-680. [DOI](https://doi.org/10.1111/j.1749-8198.2008.00205.x).
+
+Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research*, 35(2), 254-265. [DOI](https://doi.org/10.1287/opre.35.2.254).
+
+Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8).
+
+Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014).

@@ -46,3 +46,7 @@ The [marked GitHub Actions run 46926436309](https://github.com/MudherAhmad/car-c
 The credential-free plan records 24 geocoding pairs, eight routing pairs and eight matrix pairs. The 80 comparison requests include 15 planned matrix cells per interface. The formula gives 94 estimated base credits with the specified options. The run observed no provider responses or billed usage. [Geoapify MCP pricing](https://apidocs.geoapify.com/docs/mcp/#pricing) · [Matrix pricing](https://apidocs.geoapify.com/docs/routing/route-matrix/#pricing).
 
 GitHub published [research-v2.0.0](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.0) as a research prerelease at `492bc564bdf81f191c276523bc6ab105689a38c2`. GitHub confirmed the SHA-256 digests of the source bundle and separate plan attachment. The repository's default branch remains at the pinned competition revision.
+
+## Working paper deposit files
+
+The English, Swedish and right-to-left Arabic working-paper PDFs each contain three pages, the synthetic result table, author and AI-use disclosures, and five DOI links to cited studies. All nine rendered pages were inspected. The nine research checks passed after the accompanying reference updates. The [publication dossier](dissemination.md) records the publisher requirements and the separate manuscript and software deposit fields. A fresh authenticated check still found no Geoapify research secret in GitHub Actions.
