@@ -28,3 +28,12 @@ Public Vercel deployment: `dpl_4KRDokGaR6cQuGg1fPj7c7ZDzV2F` (READY). Static sou
 | Science communication | The [GIScience 2027 demo material](conference-demo.md) includes a verified two-page PDF with two figures. The organizer's demo submission link was pending. External article publication and DOI registration still depend on authenticated author access. |
 
 Reference manifest v2 SHA-256: `10FE8B300BC4344995BA312B38E5FD4E234E809C682187BD48264BFEE80F4176`.
+
+## Study rehearsal and analysis
+
+| Check | Observed outcome |
+|---|---|
+| Code and CI | `c51a1efa7adb66f6015ecbfb0af0848fd761cbf7` passed [GitHub Actions 46919736898](https://github.com/MudherAhmad/car-care-geo/actions/runs/46919736898). The suite has 16 application tests and eight research checks. TypeScript build and tracked/history key checks passed. |
+| Rehearsal flow | A local browser displayed the Arabic setup and loaded every required module. The computer interaction stopped before a complete native run. A separate local simulated DOM exercise completed AB in English and BA in Swedish and Arabic, selected correct and incorrect pins, answered or skipped items, verified JSON download content, ran the aggregate report and confirmed zero requests from the rehearsal modules. All test inputs were synthetic. |
+| Reference follow-up | Independent sources corroborated a visit postcode for one previously omitted Gothenburg record and pointed to a candidate for another. Buenos Aires municipal sources corroborated three civic addresses. The [supplementary audit](data/postcode-audit.md) records evidence and unresolved fields. The v2 comparison inputs and checksum remain fixed. |
+| Live and external access | Authenticated GitHub metadata showed zero repository secrets, variables and environments. The separate Vercel research project listed no environment variables and no connected Git repository. The public GIScience call continued to list its demo submission URL as TBA. |

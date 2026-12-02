@@ -4,6 +4,8 @@
 
 The [frozen v2 manifest](../../../research-demo/public-facilities-v2.json) has 24 named public facilities in eight countries or study areas. It preserves the ten v1 rows verbatim and adds 14 records from five publisher snapshots acquired on 2 December 2026. SHA-256 of the generated manifest is `10FE8B300BC4344995BA312B38E5FD4E234E809C682187BD48264BFEE80F4176`.
 
+The [supplementary postcode audit](postcode-audit.md) checks independent address evidence for the five omitted postcodes and documents the differences between visit, postbox and older address records.
+
 | Study area | Rows | Source, terms and coordinate meaning |
 |---|---:|---|
 | Paris, Toronto, New York | 3, 4, 3 | Original sources and verification below. |
