@@ -225,6 +225,7 @@ test('study rehearsal uses the same scenario definitions and questionnaire in th
   assert.deepEqual(Object.keys(studyLocales), Object.keys(locales));
   for (const text of Object.values(studyLocales)) {
     assert.ok(keys.every(key => typeof text[key] === 'string'));
+    assert.ok(text.studyImpact && text.pilotBefore && text.rights);
     assert.deepEqual(Object.keys(text.scenarios), scenarioIds);
     assert.ok(Object.values(text.scenarios).every(site => site.pins.length === 2));
   }
@@ -265,6 +266,9 @@ test('survey report preserves paired uncertainty, sparse groups and missing deno
   assert.deepEqual(report.participantCounts, {
     enrolled: 10, startedKnown: 8, completed: 7, withdrawn: 1, recordedPairs: 7, unpairedWithTrial: 1
   });
+  assert.deepEqual(report.feasibility, {
+    workflow: 'B', correctlyRecovered: 5, recordedTrials: 8, proportion: 5 / 8
+  });
   assert.deepEqual(report.primary.counts, { both: 2, aOnly: 1, bOnly: 2, neither: 1 });
   assert.equal(report.primary.pairedRiskDifferenceBMinusA.estimate, 1 / 6);
   assert.equal(report.primary.exploratoryExactMcNemarP, 1);
@@ -290,6 +294,7 @@ test('survey input rejects unexpected identity fields, duplicate codes and misma
   assert.throws(() => summarizeSurvey(dataset([row, row])), /Invalid code/);
   assert.throws(() => summarizeSurvey(dataset([{ ...row, order: 'BA' }])), /trial order/);
   const report = summarizeSurvey(dataset([]));
+  assert.equal(report.feasibility.proportion, null);
   assert.equal(report.primary.pairedRiskDifferenceBMinusA.estimate, null);
   assert.equal(report.sensitivity.exploratoryExactMcNemarP, null);
 });
@@ -317,6 +322,7 @@ test('facilitated pilot confirms storage, prevents replay and withdraws without 
     assert.equal(await send('complete', { ...request, consent: 'wrong' }), 400);
     assert.equal(await send('complete', request), 201);
     assert.equal(await send('complete', request), 200);
+    assert.equal(await send('complete', { ...request, withdrawalCode: 'AD'.repeat(16) }), 409);
     assert.equal(await send('complete', {
       ...request, withdrawalCode: 'AC'.repeat(16), participant: { ...pilotParticipant, name: 'test' }
     }), 400);

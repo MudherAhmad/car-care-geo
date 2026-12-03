@@ -3,7 +3,7 @@ import { readFile, open } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
-import { instrumentVersion, trialLimitSeconds } from '../research-demo/study-config.mjs';
+import { consentVersion, instrumentVersion, trialLimitSeconds } from '../research-demo/study-config.mjs';
 import { validateSurvey } from './research-survey.mjs';
 
 const day = 86_400_000;
@@ -26,7 +26,7 @@ export function pilotPolicy(config) {
   }
   return {
     controller, contact, retentionDays,
-    policyId: digest(JSON.stringify([instrumentVersion, controller, contact, retentionDays]))
+    policyId: digest(JSON.stringify([instrumentVersion, consentVersion, controller, contact, retentionDays]))
   };
 }
 

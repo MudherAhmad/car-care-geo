@@ -67,3 +67,11 @@ The public [research-v2.0.1 prerelease](https://github.com/MudherAhmad/car-care-
 ## Completed local live comparison
 
 On 2026-12-03, the local research run validated the frozen manifest, discovered all three required MCP tools and completed all 40 pairs. The geocoding stage completed 24 pairs. The route and matrix stages completed eight pairs each. The provider responses and the [benchmark evidence](live-parity-results.md) are from this later execution. Earlier GitHub attempts remain documented above. Automated checks passed 16 application tests, ten research checks, the TypeScript build and tracked/history secret verification. No acquisition of participant data occurred in this run.
+
+## Feasibility protocol and consent review
+
+The [analysis plan](survey-analysis-plan.md) now defines the primary feasibility measure within B and treats A as a behavioral baseline. The report's `feasibility` field exposes the B numerator and recorded-trial denominator. The paired recovery calculations are retained for sensitivity assessment. [Participant materials](participant-guide.md) describe independent translation checks and a planned physical-phone rehearsal.
+
+After revising the consent copy, a browser with a mobile viewport exercised the Arabic, English and Swedish private consent flows, mid-task discard and session clearing with synthetic inputs. Blocking one submit request and reloading the same tab preserved the record for retry. A second SQLite connection observed exactly one response and one consent after retry, and zero of each after withdrawal. The hashed receipt marker remained and the export contained no withdrawn response. The repository checks passed 16 application tests, ten research checks and the TypeScript build. This round did not measure encryption on the eventual participant workstation or conduct sessions with human volunteers.
+
+The [revised working-paper release](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.3) includes the live results table, the Mowbray observation, explicit limitations and the revised feasibility method in all three languages.

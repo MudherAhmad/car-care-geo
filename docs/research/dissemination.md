@@ -6,9 +6,7 @@ Mudher Ahmad · 2026-12-03
 
 The author copy is available as three PDFs with a cumulative reference list, DOI links for cited studies, the synthetic result table and the AI-use disclosure. Each PDF is a working paper.
 
-[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2). The revised papers include the planned failed-address recovery study, an expanded literature review, and the limits of the current empirical evidence.
-
-The later [live comparison](live-parity-results.md) is now included in the editable manuscripts. The PDFs in the tagged release document the earlier research state. Use the updated manuscript and benchmark evidence when preparing the next deposit.
+[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.3). The revised papers include the completed [live comparison](live-parity-results.md), the Mowbray observation, explicit limitations and the revised failed-address feasibility protocol. A [separate GIScience demo draft](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2) predates the live comparison.
 
 | Language | PDF | Editable source |
 |---|---|---|
@@ -29,7 +27,7 @@ The [tagged GitHub research prerelease](https://github.com/MudherAhmad/car-care-
 - Title — Reliable geospatial evidence for AI-assisted vehicle-care mobility.
 - Creator — Mudher Ahmad, entered as Ahmad, Mudher where the form asks for surname first.
 - Resource type — Preprint. Attach the English PDF as the primary manuscript and the Arabic and Swedish equivalents as translations. Add a link to the public lab and to the software release.
-- Description — This working paper compares confidence-only and component-based address acceptance using 24 rule combinations and 12 authored coordinate cases. At the 0.95 threshold, wrong accepts fell from six of seven negative coordinate cases to two of seven. Twenty-four public facilities across eight study areas support a planned Geoapify REST/MCP comparison. The provider step stopped before sending requests. The paper includes the test scope, author disclosures and reproducible materials.
+- Description — This working paper compares confidence-only and component-based address acceptance using 24 rule combinations and 12 authored coordinate cases. At the 0.95 threshold, wrong accepts fell from six of seven negative coordinate cases to two of seven. In a separate live comparison using 24 public facilities across eight study areas, Geoapify REST and MCP agreed on 23 of 24 normalized geocoding lists and all recorded route and matrix costs. The paper presents the limitations, author disclosures and reproducible materials. The planned participant study has no collected data.
 - Languages — English, Arabic and Swedish. Keywords — geocoding, spatial data quality, mobility, address validation, route matrix, Model Context Protocol.
 - Identifiers and permissions — Record the existing GitHub release URL as related material. Use only a verified ORCID or affiliation. The author confirms the manuscript licence at deposit. Zenodo assigns the DOI upon publication. [Zenodo upload instructions](https://help.zenodo.org/docs/deposit/create-new-upload/).
 

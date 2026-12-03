@@ -44,9 +44,9 @@ For synthetic cases, report raw TP, FP, TN and FN and false accepts as a fractio
 
 ### 3.4 Feasibility study of failed-address recovery
 
-The planned pilot targets 24 adults and balances AB and BA sequences across two fictional failed-address scenarios. In A the address stays unresolved. In B a pin can be marked for manual review. Success means choosing the intended provisional location. This opportunity exists only in B, so the study estimates the feasibility of recovery after failure. General geocoding performance would require additional confirmable scenarios.
+The planned pilot targets 24 adults and balances AB and BA sequences across two fictional failed-address scenarios. A serves as a behavioral baseline for time to end the unresolved task and self-reported understanding of the failure. In B a participant can submit a provisional pickup point for manual review. The primary feasibility outcome is the proportion of recorded B trials that submit the predefined fictional access point before timeout. Incorrect selections, unresolved tasks and timeouts count in that denominator. Missing trials are reported separately.
 
-The 90-second clock starts after the participant reads each task and chooses to begin. Unresolved and timed-out tasks count as no recovery in the all-recorded paired table. A missing trial leaves a participant unpaired. The planned report gives the B minus A recovery difference with 2,000 fixed-seed participant resamples when two or more pairs are available. The conditional table of adjudicated pairs and exact McNemar test are exploratory. Each task has five optional questions. The pin-placement item is automatically not applicable in A, and missing answers are counted separately. Trial times are summarized by workflow and outcome. The local collector places consent and responses in separate tables, supports withdrawal and exports coded records for restricted analysis. Public reporting uses aggregate results. No human data has been collected. [Full analysis plan](survey-analysis-plan.md).
+The 90-second clock starts when the participant chooses to begin after reading each task. A has a structural zero for successful pin recovery. Any B-minus-A recovery difference, participant-level resampling interval and exact McNemar result belong in sensitivity reporting. The study records time until submission or stopping, help use and five optional responses per task. The pin item is automatically not applicable in A. The local collector assigns a random 12-character hexadecimal session code and keeps consent and responses in separate tables. The separate withdrawal code supports removal during the retention period. Public reporting uses group aggregates. No human data has been collected. [Full analysis plan](survey-analysis-plan.md).
 
 ## 4. Results
 
@@ -63,7 +63,15 @@ The strict policy's zero false accepts in the truth table follow from the labels
 
 ### Paired provider results
 
-The local live run completed 24 geocoding, eight routing and eight matrix pairs. The normalized geocoding lists agreed in 23 of 24 cases. Each interface returned 14 of 24 first candidates matching all supplied components. First-candidate distances from the published reference points had a median of 19.46 m on each interface. All eight routes and 15 matrix cells gave equal estimated times and distances. Median paired latency differences, in the direction MCP minus REST, were 90.8 ms for geocoding, 95.5 ms for routing and 58.4 ms for matrices. No human-subject responses have been collected. [Live results and evidence](live-parity-results.md).
+The live run completed 40 pairs across 80 comparison requests.
+
+| Task | Pairs completed | Agreement on recorded outputs | Median MCP minus REST latency |
+|---|---:|---|---:|
+| Geocoding | 24/24 | 23/24 ordered lists | +90.8 ms |
+| Routing | 8/8 | 8/8 route costs | +95.5 ms |
+| Route matrix | 8/8 | 15/15 comparable cell costs | +58.4 ms |
+
+On each interface, 14 of 24 first candidates matched all supplied address fields. The median first-candidate distance from the published reference point was 19.46 m for each interface. Mowbray Public Library was the sole divergent normalized list. REST returned two candidates and MCP returned three, with first-candidate distances of 30.92 m and 39.88 m respectively. The run did not identify a cause for the divergence. [Live results and evidence](live-parity-results.md).
 
 ### Usability rehearsal
 
@@ -73,7 +81,9 @@ The public browser rehearsal runs the two tasks, presents the questions in the s
 
 Component evidence can prevent accepting an unrelated address, while geographic provenance and spatial checks help explain remaining error. If a candidate cannot be verified, a user-selected pin can capture a proposed location for review. The pin's review status must accompany it into any operational system. In dispatch, the route matrix supplies estimated travel times after application eligibility checks. Null cells remain unknown and do not become zero-cost routes.
 
-The public sample is urban or suburban and uses Latin-script addresses. France's BAN may overlap Geoapify's source data through OpenAddresses. Point-placement lineage is incompletely documented elsewhere, and the sources mix civic address points and facility coordinates. The positive public addresses do not estimate false acceptance on corrupted or nonexistent inputs. Actual trips would be needed to evaluate travel-time forecasts. The policy comparison uses authored fixtures, and the questionnaire UI demonstrates an instrument without collecting responses. A usability study needs bilingual pilot review, informed consent and prospective handling of withdrawals and missing data.
+### Limitations
+
+The 24 public locations form a small purposive urban and suburban sample with Latin-script addresses. France's BAN may overlap Geoapify's source data through OpenAddresses. The sources mix civic address and facility points with uncertain agreement at pickup entrances. These conditions limit generalization and absolute accuracy claims. One observed Mowbray discrepancy warrants inspection in a wider sample. Actual trips are needed to evaluate travel-time forecasts. The public questionnaire rehearses the instrument. A confirmable address with an ambiguous entrance and independently surveyed pickup points are directions for a later study.
 
 ## 6. Reproducibility and disclosures
 

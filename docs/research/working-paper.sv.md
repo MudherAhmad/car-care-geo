@@ -42,9 +42,9 @@ De syntetiska resultaten redovisas med råa tal och felaktiga godkännanden per 
 
 ### Genomförbarhetsstudie vid misslyckad adresskontroll
 
-Den planerade piloten omfattar 24 vuxna och balanserar ordningen AB och BA över två fiktiva fall. I A förblir adressen olöst. I B kan deltagaren markera en plats för manuell granskning. Uppgiften lyckas när den avsedda preliminära platsen väljs. Den möjligheten finns bara i B. Studien gäller därför återställning när adresskontrollen misslyckas. En bredare jämförelse skulle kräva ytterligare fall med adresser som går att bekräfta.
+Den planerade piloten omfattar 24 vuxna och balanserar ordningen AB och BA över två fiktiva fall. A är ett beteendemässigt basläge för tiden till avslut med olöst adress och för deltagarens upplevda förståelse av felet. I B kan deltagaren skicka en föreslagen hämtplats för manuell granskning. Det primära måttet är andelen registrerade B-uppgifter där den förutbestämda fiktiva angöringspunkten skickas inom tidsgränsen. Fel val, olösta uppgifter och tidsgränsfel ingår i nämnaren. Saknade uppgifter redovisas separat.
 
-Tiden på 90 sekunder börjar efter att deltagaren har läst uppgiften och tryckt på start. Olösta uppgifter och tidsgränsfel räknas som utebliven återställning bland par med två registrerade uppgifter. En saknad uppgift gör paret ofullständigt. Den parade skillnaden B minus A redovisas med 2 000 deltagarvisa bootstrap-omdragningar med ett fast startvärde när det finns minst två par. Tabellen med två bedömda utfall och det exakta McNemar-testet är explorativa. Efter varje uppgift följer fem frivilliga frågor. Frågan om kartnålen är automatiskt ej tillämplig i A. Uteblivna svar räknas separat. Tid redovisas per arbetsflöde och utfall. Den lokala insamlingen håller samtycke och svar i separata tabeller och stöder återkallelse. Endast sammanställda resultat publiceras. Inga deltagardata har samlats in. [Fullständig analysplan](survey-analysis-plan.md).
+Tiden på 90 sekunder börjar när deltagaren trycker på start efter att ha läst uppgiften. Val av en punkt för återställning är strukturellt omöjligt i A. Den parade skillnaden B minus A, bootstrap-intervallet och det exakta McNemar-testet redovisas därför i känslighetsanalysen. Studien registrerar tid till avslut eller inskick, användning av ledtråd och fem frivilliga svar efter varje uppgift. Frågan om kartnålen är automatiskt ej tillämplig i A. Den lokala insamlingen använder en slumpad kod på tolv hexadecimala tecken och sparar samtycke och svar i separata tabeller. En separat återkallelsekod gör det möjligt att ta bort svar under lagringstiden. Resultaten redovisas på gruppnivå. Inga deltagardata har samlats in. [Fullständig analysplan](survey-analysis-plan.md).
 
 ## 4. Resultat
 
@@ -61,7 +61,15 @@ Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen.
 
 ### Resultat från den parade jämförelsen
 
-Den lokala körningen slutförde 24 geokodningspar, åtta ruttpar och åtta matrispar. De normaliserade kandidatlistorna stämde överens i 23 av 24 fall. På båda gränssnitten matchade den första kandidaten alla inmatade adressdelar i 14 av 24 fall. Medianavståndet från den första kandidaten till den publicerade referenspunkten var 19,46 meter för båda gränssnitten. De åtta rutterna och de 15 matriscellerna gav samma uppskattade restider och avstånd. Medianen för de parade skillnaderna i svarstid, MCP minus REST, var 90,8 ms för geokodning, 95,5 ms för rutter och 58,4 ms för matriser. Inga deltagarsvar har samlats in. [Jämförelsens resultat och underlag](live-parity-results.md).
+Körningen mot Geoapify slutförde 40 par med totalt 80 jämförelseanrop.
+
+| Uppgift | Slutförda par | Överensstämmelse i registrerade resultat | Median svarstid, MCP minus REST |
+|---|---:|---|---:|
+| Geokodning | 24/24 | 23/24 rangordnade listor | +90,8 ms |
+| Rutter | 8/8 | 8/8 restider och avstånd | +95,5 ms |
+| Ruttmatris | 8/8 | 15/15 jämförbara celler | +58,4 ms |
+
+För båda gränssnitten matchade den första kandidaten alla inmatade adressdelar i 14 av 24 fall. Medianavståndet från den första kandidaten till den publicerade referenspunkten var 19,46 meter för båda gränssnitten. Biblioteket i Mowbray gav den enda avvikande normaliserade kandidatlistan. REST gav två kandidater och MCP tre. Avståndet för den första kandidaten var 30,92 respektive 39,88 meter. Körningen fastställde ingen orsak till avvikelsen. [Jämförelsens resultat och underlag](live-parity-results.md).
 
 ### Testkörning av användbarhetsstudien
 
@@ -71,7 +79,9 @@ Den offentliga testkörningen visar båda uppgifterna och frågorna på valt spr
 
 Ett adressfält kan stödja att rätt plats har identifierats. Det ger begränsad information om var ett fordon kan stanna. Vid osäkerhet kan en markerad plats sparas för granskning, men statusen måste följa platsen till den som fattar beslutet. Saknade restidsvärden måste förbli okända.
 
-Referensurvalet består av offentliga platser i stads- och förortsmiljö och adresser med latinskt skriftsystem. Källorna blandar adresspunkter, fastighetslägen och anläggningspunkter. Den franska adressbasen BAN kan överlappa leverantörens källor via OpenAddresses. När entré, angöringsplats och referenspunkt skiljer sig åt måste avstånden bedömas i sitt sammanhang. Resor med förutbestämda jämförelsemått behövs för att bedöma restidsprognoser. En framtida enkät behöver kontrollerade översättningar, informerat samtycke, motbalanserad uppgiftsordning och en förhandsbestämd analys. [Plan för enkätanalys](survey-analysis-plan.md).
+### Begränsningar
+
+Urvalet består av 24 handplockade offentliga platser i stads- och förortsmiljö med adresser skrivna med latinska bokstäver. Den franska adressbasen BAN kan överlappa leverantörens källor via OpenAddresses. Skillnader mellan referenspunkter och faktiska angöringsplatser begränsar generalisering och slutsatser om absolut lägesnoggrannhet. Avvikelsen vid biblioteket i Mowbray kan undersökas i ett större urval. Bedömning av restidsprognoser kräver observerade resor. En senare studie kan pröva bekräftbara adresser med otydliga entréer och oberoende inmätta hämtplatser.
 
 ## 6. Reproducerbarhet och upplysningar
 

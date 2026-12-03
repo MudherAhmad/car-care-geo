@@ -156,6 +156,10 @@ export function summarizeSurvey(input) {
   const pairs = pairedPeople.map(person => workflows.map(workflow => person.trials.find(trial => trial.workflow === workflow)));
   const correctlyCompletedTimes = pairs.filter(pair => pair.every(trial => trial.outcome === 'correct' && trial.seconds !== null));
   const trials = people.flatMap(person => person.trials);
+  const workflowReports = Object.fromEntries(workflows.map(workflow => [
+    workflow, describeWorkflow(trials.filter(trial => trial.workflow === workflow))
+  ]));
+  const { observed, outcomes: { correct } } = workflowReports.B;
   return {
     schemaVersion: 1,
     dataset: input.dataset,
@@ -167,10 +171,16 @@ export function summarizeSurvey(input) {
       recordedPairs: pairs.length,
       unpairedWithTrial: people.filter(person => person.trials.length === 1).length
     },
+    feasibility: {
+      workflow: 'B',
+      correctlyRecovered: correct,
+      recordedTrials: observed,
+      proportion: observed ? correct / observed : null
+    },
     primary: compareCompletion(pairs, false),
     sensitivity: compareCompletion(pairs, true),
     pairedMedianTimeSecondsBMinusA: pairedEstimate(correctlyCompletedTimes.map(([a, b]) => b.seconds - a.seconds), median),
-    workflows: Object.fromEntries(workflows.map(workflow => [workflow, describeWorkflow(trials.filter(trial => trial.workflow === workflow))])),
+    workflows: workflowReports,
     exploratory: {
       order: exploratoryGroups(pairedPeople, 'order', ['AB', 'BA']),
       locale: exploratoryGroups(pairedPeople, 'locale', Object.keys(locales))

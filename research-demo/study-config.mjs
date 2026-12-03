@@ -1,4 +1,5 @@
 export const instrumentVersion = '2026-12-03';
+export const consentVersion = '2026-12-03.2';
 export const scenarioIds = ['dock', 'courtyard'];
 export const trialLimitSeconds = 90;
 
@@ -28,7 +29,8 @@ export const studyLocales = {
     discard: 'Leave and discard', declined: 'You left the session',
     declinedNote: 'The session data has been cleared from this tab.', decline: 'No thanks',
     before: 'There are two fictional tasks and five optional questions after each. Each task allows up to 90 seconds once you start it. The rehearsal is stored in this tab and sends no answers.',
-    pilotBefore: 'This voluntary study examines how people find a pickup spot when the address cannot be confirmed. The two tasks and questions usually take about five minutes. You can skip questions and leave without giving a reason. The study saves a random code, task choices, times and answers. It does not ask for your name, address or location.',
+    pilotBefore: 'Imagine that a vehicle pickup app cannot confirm the address. We are testing two ways to handle this situation using fictional locations. Each task allows up to 90 seconds after you start it. The optional questions are untimed. You may skip questions or leave without giving a reason. We save a random code, task choices, times and answers. Please use only the fictional information shown.',
+    studyImpact: 'The timer or fictional task may cause mild frustration. We do not expect a direct benefit to you. Short summaries may help improve pickup workflows. Public results are reported as group statistics.',
     consent: 'I am 18 or older and agree to take part', coordinator: 'Study contact',
     retention: 'Maximum retention in days', rights: 'You can leave before sending. After sending, keep your withdrawal code or contact the study team. Published group statistics may already include your responses.',
     sending: 'Sending your answers', retry: 'Try sending again', failed: 'The study receipt has not been confirmed. Your answers remain in this tab.',
@@ -59,7 +61,8 @@ export const studyLocales = {
     discard: 'Avsluta och radera', declined: 'Du har avslutat sessionen',
     declinedNote: 'Sessionsdata har raderats från den här fliken.', decline: 'Nej tack',
     before: 'Du får två fiktiva uppgifter med fem frivilliga frågor efter varje. Du har 90 sekunder per uppgift från det att du startar den. Testkörningen sparas i den här fliken och skickar inga svar.',
-    pilotBefore: 'Studien undersöker hur man hittar rätt hämtplats när adressen inte går att bekräfta. Deltagandet är frivilligt och tar ungefär fem minuter. Du kan hoppa över frågor och avbryta utan att ange skäl. Studien sparar en slumpkod, uppgiftsval, tider och svar. Du behöver inte ange namn, adress eller plats.',
+    pilotBefore: 'Tänk dig att en app för bilhämtning inte kan bekräfta adressen. Vi testar två sätt att hantera situationen med fiktiva platser. Du har upp till 90 sekunder på dig efter att du har startat varje uppgift. De frivilliga frågorna har ingen tidsgräns. Du får hoppa över frågor eller avbryta utan att ange skäl. Vi sparar en slumpkod, dina val, tider och svar. Använd bara de fiktiva uppgifterna på skärmen.',
+    studyImpact: 'Tidtagningen eller den fiktiva uppgiften kan kännas frustrerande. Du förväntas inte få någon direkt nytta av deltagandet. Sammanställningar kan bidra till bättre arbetsflöden för hämtning. Offentliga resultat redovisas som gruppstatistik.',
     consent: 'Jag har fyllt 18 år och vill delta', coordinator: 'Kontakt för studien',
     retention: 'Längsta lagringstid i dagar', rights: 'Du kan avbryta innan du skickar dina svar. Efter att du har skickat dem kan du använda din återkallelsekod eller kontakta studieteamet. Publicerad gruppstatistik kan redan innehålla dina svar.',
     sending: 'Skickar dina svar', retry: 'Försök skicka igen', failed: 'Mottagandet är inte bekräftat. Svaren finns kvar i den här fliken.',
@@ -90,7 +93,8 @@ export const studyLocales = {
     discard: 'انسحب وامسح إجاباتي', declined: 'أنهيت الجلسة',
     declinedNote: 'مُسحت بيانات الجلسة من هذا التبويب.', decline: 'لا أريد المتابعة',
     before: 'أمامك مهمتان خياليتان وخمسة أسئلة اختيارية بعد كل مهمة. لديك ٩٠ ثانية من لحظة بدء كل مهمة. تحفظ التجربة إجاباتك في هذا التبويب ولا ترسلها.',
-    pilotBefore: 'ندرس كيف يحدد الناس مكان استلام السيارة عندما يتعذّر تأكيد العنوان. المشاركة طوعية وتستغرق نحو خمس دقائق. يمكنك تجاوز الأسئلة أو الانسحاب دون إبداء سبب. نحفظ رمزًا عشوائيًا واختياراتك ومدة المهام وإجاباتك. لا نطلب اسمك أو عنوانك أو موقعك الحالي.',
+    pilotBefore: 'تخيّل أن تطبيق استلام السيارات تعذّر عليه تأكيد العنوان. نختبر طريقتين للتعامل مع هذا الموقف باستخدام مواقع خيالية. عند بدء كل مهمة لديك ٩٠ ثانية كحد أقصى. يمكنك الإجابة عن الأسئلة الاختيارية على مهلك أو تجاوزها أو الانسحاب دون إبداء سبب. نسجّل رمزًا عشوائيًا واختياراتك ووقت المهمة وإجاباتك. استخدم المعلومات الخيالية الظاهرة فقط.',
+    studyImpact: 'قد يسبب المؤقت أو الموقف الخيالي بعض الانزعاج. لا نتوقع فائدة مباشرة لك من المشاركة. قد تساعد النتائج المجمّعة في تحسين إجراءات الاستلام. ننشر النتائج في صورة إحصاءات جماعية.',
     consent: 'عمري ١٨ عامًا فأكثر وأوافق على المشاركة', coordinator: 'جهة التواصل بشأن الدراسة',
     retention: 'الحد الأقصى للاحتفاظ بالأيام', rights: 'يمكنك الانسحاب قبل الإرسال. بعد الإرسال احتفظ برمز الانسحاب أو تواصل مع فريق الدراسة. قد تكون إجاباتك قد أُدرجت في إحصاءات جماعية منشورة.',
     sending: 'جارٍ إرسال إجاباتك', retry: 'أعد محاولة الإرسال', failed: 'لم يتأكد الاستلام بعد. ما زالت إجاباتك في هذا التبويب.',

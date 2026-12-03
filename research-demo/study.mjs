@@ -63,6 +63,7 @@ function localize() {
     details.replaceChildren(...[
       text.coordinator + ' · ' + pilot.controller + ' · ' + pilot.contact,
       text.retention + ' · ' + new Intl.NumberFormat(lang).format(pilot.retentionDays),
+      text.studyImpact,
       text.rights
     ].map(copy => Object.assign(document.createElement('p'), { className: 'note', textContent: copy })));
   }
