@@ -26,6 +26,8 @@ node scripts/research-survey.mjs car-care-geo-survey-synthetic.json
 
 See the [study schema and analysis rules](../docs/research/survey-analysis-plan.md) for missing responses, paired comparisons and the steps for a future participant pilot.
 
+The [facilitator guide](../docs/research/participant-guide.md) describes the separate loopback-only SQLite collector, the consent configuration, private export and withdrawal. Public Vercel deployments serve the rehearsal modules and have no submission endpoint.
+
 Inspect the planned requests and baseline credit estimate without a credential or network access:
 
 ```sh

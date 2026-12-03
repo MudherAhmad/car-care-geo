@@ -18,10 +18,13 @@ function requireShape(value, allowed, label) {
   }
 }
 
-function validateInput(input) {
-  requireShape(input, ['schemaVersion', 'dataset', 'participants'], 'study');
+export function validateSurvey(input) {
+  requireShape(input, ['schemaVersion', 'dataset', 'participants', 'withdrawnCount'], 'study');
   if (input.schemaVersion !== 1 || !['synthetic', 'participant-pilot'].includes(input.dataset) || !Array.isArray(input.participants)) {
     throw new Error('Expected study schema version 1, dataset type and participant list');
+  }
+  if (input.withdrawnCount !== undefined && (!Number.isSafeInteger(input.withdrawnCount) || input.withdrawnCount < 0)) {
+    throw new Error('Invalid aggregate withdrawal count');
   }
   const codes = new Set();
   for (const [index, person] of input.participants.entries()) {
@@ -120,9 +123,14 @@ function countOptions(rows, options, valueOf) {
 }
 
 function describeWorkflow(trials) {
+  const elapsedSecondsByOutcome = Object.fromEntries(outcomes.map(outcome => {
+    const times = trials.filter(trial => trial.outcome === outcome && trial.seconds !== null).map(trial => trial.seconds);
+    return [outcome, { n: times.length, median: times.length ? median(times) : null }];
+  }));
   return {
     observed: trials.length,
     outcomes: countOptions(trials, outcomes, trial => trial.outcome),
+    elapsedSecondsByOutcome,
     assistance: countOptions(trials, [true, false, null], trial => trial.assisted),
     itemCounts: Object.fromEntries(itemIds.map(id => [id, countOptions(trials, responseOptions, trial => trial.answers[id])])),
     itemApplicableDenominator: Object.fromEntries(itemIds.map(id => [id, trials.filter(trial => Number.isInteger(trial.answers[id])).length]))
@@ -142,7 +150,7 @@ function exploratoryGroups(pairedPeople, attribute, groups) {
 }
 
 export function summarizeSurvey(input) {
-  validateInput(input);
+  validateSurvey(input);
   const people = input.participants.filter(person => person.status !== 'withdrawn');
   const pairedPeople = people.filter(person => person.trials.length === 2);
   const pairs = pairedPeople.map(person => workflows.map(workflow => person.trials.find(trial => trial.workflow === workflow)));
@@ -152,10 +160,10 @@ export function summarizeSurvey(input) {
     schemaVersion: 1,
     dataset: input.dataset,
     participantCounts: {
-      enrolled: input.participants.length,
+      enrolled: input.participants.length + (input.withdrawnCount ?? 0),
       startedKnown: people.filter(person => person.status === 'started' || person.status === 'completed').length,
       completed: people.filter(person => person.status === 'completed').length,
-      withdrawn: input.participants.length - people.length,
+      withdrawn: input.participants.length - people.length + (input.withdrawnCount ?? 0),
       recordedPairs: pairs.length,
       unpairedWithTrial: people.filter(person => person.trials.length === 1).length
     },

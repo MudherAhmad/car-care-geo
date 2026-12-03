@@ -2,7 +2,7 @@
 
 **Mudher Ahmad** · Car Care Geo / Car Care Sverige
 
-Arbetsrapport · 2 december 2026
+Arbetsrapport · 3 december 2026
 
 [English](working-paper.md) · [العربية](working-paper.ar.md)
 
@@ -36,6 +36,12 @@ Samma landfilter, högst fem adresskandidater och engelskt svar används för b�
 
 De syntetiska resultaten redovisas med råa tal och felaktiga godkännanden per negativt fall. Den planerade jämförelsen skiljer mellan uteblivna eller misslyckade anrop, tomma svar, tillgängliga adressfält och användbara kostnadsuppskattningar. För första kandidaten räknas överensstämmelse inom 25, 50 och 100 meter. Skillnader i tid och avstånd redovisas som MCP minus REST, med median och närmaste-rangens 90:e percentil för tillgängliga par. Uppskattningarna är deskriptiva för de valda platserna.
 
+### Genomförbarhetsstudie vid misslyckad adresskontroll
+
+Den planerade piloten omfattar 24 vuxna och balanserar ordningen AB och BA över två fiktiva fall. I A förblir adressen olöst. I B kan deltagaren markera en plats för manuell granskning. Uppgiften lyckas när den avsedda preliminära platsen väljs. Den möjligheten finns bara i B. Studien gäller därför återställning när adresskontrollen misslyckas. En bredare jämförelse skulle kräva ytterligare fall med adresser som går att bekräfta.
+
+Tiden på 90 sekunder börjar efter att deltagaren har läst uppgiften och tryckt på start. Olösta uppgifter och tidsgränsfel räknas som utebliven återställning bland par med två registrerade uppgifter. En saknad uppgift gör paret ofullständigt. Den parade skillnaden B minus A redovisas med 2 000 deltagarvisa bootstrap-omdragningar med ett fast startvärde när det finns minst två par. Tabellen med två bedömda utfall och det exakta McNemar-testet är explorativa. Efter varje uppgift följer fem frivilliga frågor. Frågan om kartnålen är automatiskt ej tillämplig i A. Uteblivna svar räknas separat. Tid redovisas per arbetsflöde och utfall. Den lokala insamlingen håller samtycke och svar i separata tabeller och stöder återkallelse. Endast sammanställda resultat publiceras. Inga deltagardata har samlats in. [Fullständig analysplan](survey-analysis-plan.md).
+
 ## 4. Resultat
 
 Resultat vid 0,95 konfidens:
@@ -51,7 +57,7 @@ Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen.
 
 ### Testkörning av användbarhetsstudien
 
-Testkörningen i webbläsaren innehåller två fiktiva uppgifter med adresser som inte går att verifiera. Fem frågor visas efter varje uppgift på valt språk. Exporten märks som syntetisk. Analysprogrammet kontrollerar formatet och redovisar parade utfall och saknade värden samt antalet svar per kategori med uttryckliga nämnare. En markering på avsedd plats räknas som korrekt preliminärt underlag. Platsen väntar fortfarande på granskning. [Enkätanalys och körinstruktioner](survey-analysis-plan.md).
+Den offentliga testkörningen visar båda uppgifterna och frågorna på valt språk, fortsätter ett utkast i samma flik och märker exporten som syntetisk. Analysprogrammet kontrollerar formatet och redovisar parade utfall och saknade värden med uttryckliga nämnare. Det separata lokala insamlingsflödet har provats med syntetiska indata. [Enkätanalys och körinstruktioner](survey-analysis-plan.md).
 
 ## 5. Tolkning och nästa studie
 

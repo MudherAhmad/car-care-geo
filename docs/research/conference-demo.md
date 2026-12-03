@@ -29,6 +29,10 @@ flowchart LR
 
 The demonstration illustrates evaluation failure modes and reproducible evidence, including tautological labels and wrong-coordinate candidates with matching components. The synthetic samples describe authored cases. The public facility pilot is urban and suburban, with unknown on-site reference errors and potential upstream overlap. Route estimates require independent travel observations for a claim about forecast accuracy. Planned usability evaluation is distinct from this demonstration.
 
+## AI assistance
+
+ChatGPT assisted with research organization, implementation and drafting. The author is responsible for the study's methods, evidence and interpretation. The demo call does not specify a separate AI disclosure format. Confirm the instructions attached to the submission portal when it opens. [GIScience 2027 demo call](https://geods.github.io/GIScience2027/).
+
 ## Materials
 
 [Two-page extended abstract with figures (PDF)](../../output/pdf/Car-Care-Geo-GIScience-2027-demo.pdf) · [Public lab](https://car-care-geo-research.vercel.app) · [Research branch and reproducibility materials](https://github.com/MudherAhmad/car-care-geo/tree/research/geo-intelligence-v2).

@@ -1,3 +1,4 @@
+export const instrumentVersion = '2026-12-03';
 export const scenarioIds = ['dock', 'courtyard'];
 export const trialLimitSeconds = 90;
 
@@ -9,11 +10,11 @@ export const studyScenarios = {
 
 export const studyLocales = {
   en: {
-    title: 'Address recovery study rehearsal',
-    intro: 'Try both workflows with fictional sites. This rehearsal runs in your browser and exports only a synthetic test file.',
+    title: 'Help us find the pickup spot',
+    intro: 'Imagine you have booked a vehicle pickup and the address could not be found. Try two ways to finish the task.',
     start: 'Start rehearsal', order: 'Workflow order', firstSite: 'First fictional site',
     language: 'Language', back: 'Research Lab', task: 'Task', workflow: 'Workflow',
-    both: 'The geocoder could not verify the fictional pickup address.',
+    both: 'The pickup address could not be confirmed.',
     block: 'Finish this task with the address unresolved.',
     recovery: 'Choose a location on the diagram and send it for manual review.',
     finish: 'Finish unresolved', review: 'Send for review', alternate: 'Finish without a pin',
@@ -21,19 +22,30 @@ export const studyLocales = {
     questionTitle: 'Questions after this task', save: 'Save and continue', done: 'Complete rehearsal',
     timeout: 'The task time expired.', sent: 'The chosen location is marked for manual review.',
     unresolved: 'The address remains unresolved.', final: 'Rehearsal complete',
-    finalNote: 'You can download the two synthetic trial records to test the analysis. No answers were sent.',
+    finalNote: 'Thank you for trying both tasks. Your answers stayed in this tab. The download is a test file.',
     download: 'Download synthetic JSON', restart: 'Start another rehearsal',
+    ready: 'Read the task before you begin', begin: 'Start timed task', time: 'Time left',
+    discard: 'Leave and discard', declined: 'You left the session',
+    declinedNote: 'The session data has been cleared from this tab.', decline: 'No thanks',
+    before: 'There are two fictional tasks and five optional questions after each. Each task allows up to 90 seconds once you start it. The rehearsal is stored in this tab and sends no answers.',
+    pilotBefore: 'This voluntary study examines how people find a pickup spot when the address cannot be confirmed. The two tasks and questions usually take about five minutes. You can skip questions and leave without giving a reason. The study saves a random code, task choices, times and answers. It does not ask for your name, address or location.',
+    consent: 'I am 18 or older and agree to take part', coordinator: 'Study contact',
+    retention: 'Maximum retention in days', rights: 'You can leave before sending. After sending, keep your withdrawal code or contact the study team. Published group statistics may already include your responses.',
+    sending: 'Sending your answers', retry: 'Try sending again', failed: 'The study receipt has not been confirmed. Your answers remain in this tab.',
+    receipt: 'Thank you. Your study answers were recorded.', keepCode: 'Keep this withdrawal code until the retention period ends.',
+    withdraw: 'Withdraw submitted answers', confirmWithdraw: 'Confirm withdrawal', keepAnswers: 'Keep my answers',
+    withdrawn: 'Your submitted answers were removed.', withdrawFailed: 'Withdrawal was not confirmed. Try again or use the study contact.',
     scenarios: {
       dock: { label: 'Depot', target: 'Arrange vehicle pickup at the loading dock beside the gate.', pins: ['Loading dock by the gate', 'Office entrance by the road'] },
       courtyard: { label: 'Workshop', target: 'Arrange vehicle pickup at the courtyard entrance behind the workshop.', pins: ['Workshop entrance on the main road', 'Courtyard entrance behind the workshop'] }
     }
   },
   sv: {
-    title: 'Testkörning av studien om adressverifiering',
-    intro: 'Prova båda arbetsflödena med fiktiva platser. Testkörningen sker i webbläsaren och exporterar endast en syntetisk testfil.',
+    title: 'Hjälp oss att hitta hämtplatsen',
+    intro: 'Tänk dig att du bokat hämtning av en bil och att adressen inte hittas. Prova två sätt att slutföra uppgiften.',
     start: 'Starta testkörningen', order: 'Arbetsflödenas ordning', firstSite: 'Första fiktiva platsen',
     language: 'Språk', back: 'Forskningslabbet', task: 'Uppgift', workflow: 'Arbetsflöde',
-    both: 'Geokodningen kunde inte verifiera den fiktiva upphämtningsadressen.',
+    both: 'Hämtadressen kunde inte bekräftas.',
     block: 'Avsluta uppgiften med adressen som olöst.',
     recovery: 'Välj en plats i skissen och skicka den för manuell granskning.',
     finish: 'Avsluta som olöst', review: 'Skicka för granskning', alternate: 'Avsluta utan kartnål',
@@ -41,19 +53,30 @@ export const studyLocales = {
     questionTitle: 'Frågor efter uppgiften', save: 'Spara och fortsätt', done: 'Slutför testkörningen',
     timeout: 'Tiden för uppgiften tog slut.', sent: 'Den valda platsen har markerats för manuell granskning.',
     unresolved: 'Adressen är fortfarande olöst.', final: 'Testkörningen är klar',
-    finalNote: 'Du kan ladda ner de två syntetiska uppgifterna för att testa analysen. Inga svar har skickats.',
+    finalNote: 'Tack för att du provade båda uppgifterna. Dina svar stannade i den här fliken. Nedladdningen är en testfil.',
     download: 'Ladda ner syntetisk JSON', restart: 'Starta en ny testkörning',
+    ready: 'Läs uppgiften innan du börjar', begin: 'Starta den tidsmätta uppgiften', time: 'Tid kvar',
+    discard: 'Avsluta och radera', declined: 'Du har avslutat sessionen',
+    declinedNote: 'Sessionsdata har raderats från den här fliken.', decline: 'Nej tack',
+    before: 'Du får två fiktiva uppgifter med fem frivilliga frågor efter varje. Du har 90 sekunder per uppgift från det att du startar den. Testkörningen sparas i den här fliken och skickar inga svar.',
+    pilotBefore: 'Studien undersöker hur man hittar rätt hämtplats när adressen inte går att bekräfta. Deltagandet är frivilligt och tar ungefär fem minuter. Du kan hoppa över frågor och avbryta utan att ange skäl. Studien sparar en slumpkod, uppgiftsval, tider och svar. Du behöver inte ange namn, adress eller plats.',
+    consent: 'Jag har fyllt 18 år och vill delta', coordinator: 'Kontakt för studien',
+    retention: 'Längsta lagringstid i dagar', rights: 'Du kan avbryta innan du skickar dina svar. Efter att du har skickat dem kan du använda din återkallelsekod eller kontakta studieteamet. Publicerad gruppstatistik kan redan innehålla dina svar.',
+    sending: 'Skickar dina svar', retry: 'Försök skicka igen', failed: 'Mottagandet är inte bekräftat. Svaren finns kvar i den här fliken.',
+    receipt: 'Tack. Dina svar har registrerats.', keepCode: 'Spara återkallelsekoden tills lagringstiden har gått ut.',
+    withdraw: 'Återkalla skickade svar', confirmWithdraw: 'Bekräfta återkallelse', keepAnswers: 'Behåll mina svar',
+    withdrawn: 'Dina skickade svar har tagits bort.', withdrawFailed: 'Återkallelsen är inte bekräftad. Försök igen eller kontakta studieteamet.',
     scenarios: {
       dock: { label: 'Depå', target: 'Ordna upphämtning vid lastkajen intill grinden.', pins: ['Lastkaj vid grinden', 'Kontorsentré vid vägen'] },
       courtyard: { label: 'Verkstad', target: 'Ordna upphämtning vid gårdsinfarten bakom verkstaden.', pins: ['Verkstadsentré vid huvudvägen', 'Gårdsinfart bakom verkstaden'] }
     }
   },
   ar: {
-    title: 'تجربة دراسة معالجة تعذّر التحقق من العنوان',
-    intro: 'جرّب الطريقتين باستخدام مواقع خيالية. تعمل التجربة في متصفحك وتصدر ملف اختبار اصطناعيًا فقط.',
+    title: 'ساعدنا في تحديد مكان استلام السيارة',
+    intro: 'تخيّل أنك حجزت خدمة لاستلام سيارتك ولم يجد التطبيق العنوان. جرّب طريقتين لإكمال المهمة.',
     start: 'ابدأ التجربة', order: 'ترتيب طريقتي العمل', firstSite: 'الموقع الخيالي الأول',
     language: 'اللغة', back: 'مختبر البحث', task: 'المهمة', workflow: 'طريقة العمل',
-    both: 'تعذّر على خدمة الترميز الجغرافي التحقق من عنوان الاستلام الخيالي.',
+    both: 'لم يتمكن التطبيق من تأكيد عنوان الاستلام.',
     block: 'أنه المهمة مع إبقاء العنوان بلا حل.',
     recovery: 'اختر موقعًا من المخطط وأرسله للمراجعة اليدوية.',
     finish: 'إنهاء من دون حل', review: 'إرسال للمراجعة', alternate: 'إنهاء من دون دبوس',
@@ -61,8 +84,19 @@ export const studyLocales = {
     questionTitle: 'أسئلة بعد المهمة', save: 'احفظ وتابع', done: 'إكمال التجربة',
     timeout: 'انتهى الوقت المخصص للمهمة.', sent: 'وُضعت علامة على الموقع المختار للمراجعة اليدوية.',
     unresolved: 'العنوان ما زال بلا حل.', final: 'انتهت التجربة',
-    finalNote: 'يمكنك تنزيل سجلي المهمتين الاصطناعيتين لاختبار التحليل. لم تُرسل أي إجابات.',
+    finalNote: 'شكرًا على تجربة المهمتين. بقيت إجاباتك في هذا التبويب. الملف المتاح للتنزيل مخصص للاختبار.',
     download: 'تنزيل JSON اصطناعي', restart: 'بدء تجربة أخرى',
+    ready: 'اقرأ المهمة قبل البدء', begin: 'ابدأ المهمة واحتساب الوقت', time: 'الوقت المتبقي',
+    discard: 'انسحب وامسح إجاباتي', declined: 'أنهيت الجلسة',
+    declinedNote: 'مُسحت بيانات الجلسة من هذا التبويب.', decline: 'لا أريد المتابعة',
+    before: 'أمامك مهمتان خياليتان وخمسة أسئلة اختيارية بعد كل مهمة. لديك ٩٠ ثانية من لحظة بدء كل مهمة. تحفظ التجربة إجاباتك في هذا التبويب ولا ترسلها.',
+    pilotBefore: 'ندرس كيف يحدد الناس مكان استلام السيارة عندما يتعذّر تأكيد العنوان. المشاركة طوعية وتستغرق نحو خمس دقائق. يمكنك تجاوز الأسئلة أو الانسحاب دون إبداء سبب. نحفظ رمزًا عشوائيًا واختياراتك ومدة المهام وإجاباتك. لا نطلب اسمك أو عنوانك أو موقعك الحالي.',
+    consent: 'عمري ١٨ عامًا فأكثر وأوافق على المشاركة', coordinator: 'جهة التواصل بشأن الدراسة',
+    retention: 'الحد الأقصى للاحتفاظ بالأيام', rights: 'يمكنك الانسحاب قبل الإرسال. بعد الإرسال احتفظ برمز الانسحاب أو تواصل مع فريق الدراسة. قد تكون إجاباتك قد أُدرجت في إحصاءات جماعية منشورة.',
+    sending: 'جارٍ إرسال إجاباتك', retry: 'أعد محاولة الإرسال', failed: 'لم يتأكد الاستلام بعد. ما زالت إجاباتك في هذا التبويب.',
+    receipt: 'شكرًا، تم تسجيل إجاباتك.', keepCode: 'احتفظ برمز الانسحاب إلى نهاية مدة الاحتفاظ.',
+    withdraw: 'سحب الإجابات المرسلة', confirmWithdraw: 'تأكيد الانسحاب', keepAnswers: 'الاحتفاظ بإجاباتي',
+    withdrawn: 'حُذفت إجاباتك المرسلة.', withdrawFailed: 'لم يتأكد الانسحاب. حاول مجددًا أو تواصل مع فريق الدراسة.',
     scenarios: {
       dock: { label: 'المستودع', target: 'رتّب استلام السيارة عند رصيف التحميل بجوار البوابة.', pins: ['رصيف التحميل بجوار البوابة', 'مدخل المكتب بجوار الطريق'] },
       courtyard: { label: 'الورشة', target: 'رتّب استلام السيارة عند مدخل الفناء خلف الورشة.', pins: ['مدخل الورشة من الطريق الرئيسي', 'مدخل الفناء خلف الورشة'] }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +12,7 @@ import { categories, evaluatePolicies } from '../research-demo/policies.mjs';
 import { locales } from '../research-demo/locales.mjs';
 import { scoreTrial, scenarioIds, studyLocales, trialLimitSeconds } from '../research-demo/study-config.mjs';
 import { summarizeSurvey } from './research-survey.mjs';
+import { openPilotStore, pilotPolicy, pilotServer } from './research-pilot.mjs';
 
 const cases = JSON.parse(await readFile(new URL('../docs/research/data/public-facilities-v1.json', import.meta.url)));
 const noDelay = async () => {};
@@ -270,6 +272,7 @@ test('survey report preserves paired uncertainty, sparse groups and missing deno
   assert.ok(Math.abs(report.sensitivity.exploratoryExactMcNemarP - 0.625) < 1e-12);
   assert.deepEqual(report.pairedMedianTimeSecondsBMinusA, { n: 2, estimate: 1, percentile95: [-3, 5] });
   assert.equal(report.workflows.B.outcomes.timeout, 1);
+  assert.deepEqual(report.workflows.B.elapsedSecondsByOutcome.timeout, { n: 1, median: 90 });
   assert.equal(report.workflows.B.itemCounts.q2.na, 8);
   assert.equal(report.workflows.B.itemCounts.q4.missing, 8);
   assert.equal(report.workflows.B.itemApplicableDenominator.q2, 0);
@@ -289,4 +292,56 @@ test('survey input rejects unexpected identity fields, duplicate codes and misma
   const report = summarizeSurvey(dataset([]));
   assert.equal(report.primary.pairedRiskDifferenceBMinusA.estimate, null);
   assert.equal(report.sensitivity.exploratoryExactMcNemarP, null);
+});
+
+test('facilitated pilot confirms storage, prevents replay and withdraws without exporting the receipt', async () => {
+  const policy = pilotPolicy({ controller: 'Test fixture', contact: 'example.invalid', retentionDays: 2 });
+  let now = Date.parse('2026-12-03T08:00:00Z');
+  const directory = await mkdtemp(join(tmpdir(), 'geo-pilot-'));
+  const database = join(directory, 'test.sqlite');
+  const store = openPilotStore(database, () => now);
+  const server = pilotServer(store, policy).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const send = async (path, body, requestOrigin = origin) => (await fetch(origin + '/api/study/' + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: requestOrigin },
+    body: JSON.stringify(body)
+  })).status;
+  const pilotParticipant = person(25, 'AB', trial('A', 'unresolved'), trial('B', 'correct'));
+  const request = { consent: policy.policyId, consentedAt: now, participant: pilotParticipant, withdrawalCode: 'AB'.repeat(16) };
+  try {
+    const page = await (await fetch(origin + '/study.html')).text();
+    assert.ok(page.includes(policy.policyId));
+    assert.equal(await send('complete', request, 'https://other.invalid'), 403);
+    assert.equal(await send('complete', { ...request, consent: 'wrong' }), 400);
+    assert.equal(await send('complete', request), 201);
+    assert.equal(await send('complete', request), 200);
+    assert.equal(await send('complete', {
+      ...request, withdrawalCode: 'AC'.repeat(16), participant: { ...pilotParticipant, name: 'test' }
+    }), 400);
+    const exported = store.exportDataset();
+    assert.equal(exported.participants.length, 1);
+    assert.equal(JSON.stringify(exported).includes(request.withdrawalCode), false);
+    const reopened = openPilotStore(database, () => now);
+    try {
+      assert.deepEqual(reopened.exportDataset(), exported);
+    } finally {
+      reopened.close();
+    }
+    assert.equal(await send('withdraw', { withdrawalCode: request.withdrawalCode }), 200);
+    assert.equal(await send('withdraw', { withdrawalCode: request.withdrawalCode }), 200);
+    assert.equal(await send('complete', request), 409);
+    const withdrawn = store.exportDataset();
+    assert.deepEqual(withdrawn.participants, []);
+    assert.equal(summarizeSurvey(withdrawn).participantCounts.withdrawn, 1);
+    now += 3 * 86_400_000;
+    assert.equal(await send('complete', request), 409);
+    assert.equal(store.exportDataset().withdrawnCount, 0);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    store.close();
+    await unlink(database);
+    await rmdir(directory);
+  }
 });

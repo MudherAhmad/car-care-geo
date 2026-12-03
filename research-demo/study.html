@@ -29,6 +29,8 @@
     <section aria-labelledby="studyHeading">
       <h2 id="studyHeading" tabindex="-1" data-copy="start">Start rehearsal</h2>
       <form id="setup">
+        <p id="studyInfo" class="note"></p>
+        <div id="pilotDetails" hidden></div>
         <div class="controls">
           <label for="order"><span data-copy="order">Workflow order</span>
             <select id="order" dir="ltr"><option>AB</option><option>BA</option></select>
@@ -37,11 +39,16 @@
             <select id="firstSite"></select>
           </label>
         </div>
-        <p><button type="submit" data-copy="start">Start rehearsal</button></p>
+        <div class="study-actions">
+          <button type="submit" id="start" data-copy="start">Start rehearsal</button>
+          <button type="button" class="secondary" id="decline" data-copy="decline">No thanks</button>
+        </div>
       </form>
       <div id="task" hidden>
         <p id="objective"></p>
         <p id="instruction" class="note"></p>
+        <button id="begin" type="button" data-copy="begin">Start timed task</button>
+        <p id="clock" class="study-clock note" role="timer" hidden><span data-copy="time">Time left</span> <output id="seconds"></output></p>
         <form id="taskForm"></form>
       </div>
       <form id="followup" hidden>
@@ -50,12 +57,25 @@
         <p><button id="save" type="submit">Save and continue</button></p>
       </form>
       <div id="complete" hidden>
-        <p data-copy="finalNote"></p>
+        <p id="completionNote" class="note" role="status"></p>
+        <p id="receipt" hidden><span data-copy="keepCode"></span> <code id="receiptCode" dir="ltr"></code></p>
         <div class="study-actions">
           <button type="button" id="export" data-copy="download">Download synthetic JSON</button>
           <button type="button" id="restart" class="secondary" data-copy="restart">Start another rehearsal</button>
+          <button type="button" id="retry" hidden data-copy="retry">Try sending again</button>
+          <button type="button" id="withdraw" class="secondary" hidden data-copy="withdraw">Withdraw submitted answers</button>
+        </div>
+        <div class="study-actions" id="withdrawalConfirmation" hidden>
+          <button type="button" id="confirmWithdraw" data-copy="confirmWithdraw">Confirm withdrawal</button>
+          <button type="button" id="keepAnswers" class="secondary" data-copy="keepAnswers">Keep my answers</button>
         </div>
       </div>
+      <div id="ended" hidden>
+        <p id="endedNote" class="note"></p>
+        <button type="button" id="newSession" data-copy="restart">Start another rehearsal</button>
+      </div>
+      <button type="button" id="discard" class="secondary study-discard" data-copy="discard" hidden>Leave and discard</button>
+      <script type="application/json" id="pilotConfig">null</script>
     </section>
   </main>
 </body>

@@ -2,7 +2,7 @@
 
 **Mudher Ahmad** · Car Care Geo / Car Care Sverige
 
-Working paper · 2 December 2026
+Working paper · 3 December 2026
 
 [العربية](working-paper.ar.md) · [Svenska](working-paper.sv.md)
 
@@ -38,6 +38,12 @@ The REST and MCP legs use matching structured fields, country filter, five candi
 
 For synthetic cases, report raw TP, FP, TN and FN and false accepts as a fraction of authored negative cases. The live analysis counts attempted and usable results, summarizes first-candidate distance and reports agreement at 25, 50 and 100 metres. Missing input and missing return fields have separate denominators. Report median and nearest-rank 90th percentile for paired latency, road distance and travel time differences in the direction MCP minus REST. Paired road summaries require a valid cost on both sides. A fixed non-probability pilot supports descriptive summaries. The next protocol should define country and urbanity strata, measured entrances or curb references, thresholds and clustered uncertainty before data collection. [Evaluation and survey protocol](evaluation-and-survey.md).
 
+### 3.4 Feasibility study of failed-address recovery
+
+The planned pilot targets 24 adults and balances AB and BA sequences across two fictional failed-address scenarios. In A the address stays unresolved. In B a pin can be marked for manual review. Success means choosing the intended provisional location. This opportunity exists only in B, so the study estimates the feasibility of recovery after failure. General geocoding performance would require additional confirmable scenarios.
+
+The 90-second clock starts after the participant reads each task and chooses to begin. Unresolved and timed-out tasks count as no recovery in the all-recorded paired table. A missing trial leaves a participant unpaired. The planned report gives the B minus A recovery difference with 2,000 fixed-seed participant resamples when two or more pairs are available. The conditional table of adjudicated pairs and exact McNemar test are exploratory. Each task has five optional questions. The pin-placement item is automatically not applicable in A, and missing answers are counted separately. Trial times are summarized by workflow and outcome. The local collector places consent and responses in separate tables, supports withdrawal and exports coded records for restricted analysis. Public reporting uses aggregate results. No human data has been collected. [Full analysis plan](survey-analysis-plan.md).
+
 ## 4. Results
 
 At 0.95 confidence, complete synthetic results were:
@@ -57,7 +63,7 @@ The test run stopped before calling Geoapify because its GitHub Actions environm
 
 ### Usability rehearsal
 
-The browser rehearsal runs two fictional failed-address tasks, presents five questions after each task in the selected language and exports records marked synthetic. The analysis program verifies input structure, reports paired completion and missing outcomes, and counts item categories with explicit denominators. Selection of the designated pickup point scores a correct provisional location. The interface preserves its pending-review status. [Survey analysis and reproduction](survey-analysis-plan.md).
+The public browser rehearsal runs the two tasks, presents the questions in the selected language, resumes a draft in the same tab, and exports records marked synthetic. The analysis program verifies input structure, summarizes recovery and missing outcomes, and counts item categories with explicit denominators. The separate local collection path was exercised with synthetic input. [Survey analysis and reproduction](survey-analysis-plan.md).
 
 ## 5. Discussion
 

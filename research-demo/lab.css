@@ -12,6 +12,12 @@
 body { margin: 0; }
 main.study { width: min(100% - 2rem, 55rem); }
 .study-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1rem; }
+.study [hidden] { display: none; }
+.study-clock { font-variant-numeric: tabular-nums; margin-block: 0.7rem 0; }
+.study-clock[data-near-end] { color: #88511d; font-weight: 650; }
+.study-clock output { margin-inline-start: .4rem; }
+.study-discard { display: block; margin-block-start: 1.3rem; }
+.study code { display: inline-block; user-select: all; overflow-wrap: anywhere; max-width: 100%; }
 .study .secondary { color: var(--forest); background: #f9fcfa; }
 .study .secondary:hover { background: #e6efe9; }
 .study-diagram {
