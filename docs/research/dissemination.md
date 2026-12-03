@@ -8,6 +8,8 @@ The author copy is available as three PDFs with a cumulative reference list, DOI
 
 [Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2). The revised papers include the planned failed-address recovery study, an expanded literature review, and the limits of the current empirical evidence.
 
+The later [live comparison](live-parity-results.md) is now included in the editable manuscripts. The PDFs in the tagged release document the earlier research state. Use the updated manuscript and benchmark evidence when preparing the next deposit.
+
 | Language | PDF | Editable source |
 |---|---|---|
 | English | [English PDF](../../output/pdf/Car-Care-Geo-Working-Paper-EN.pdf) | [English manuscript](working-paper.md) |

@@ -8,7 +8,7 @@ Working paper · 3 December 2026
 
 ## Abstract
 
-Automated mobility workflows often treat a successful geocoding response as verified pickup evidence. Car Care Geo separates the API response, address identity, positional agreement and business eligibility. We compare confidence-only and component-based acceptance using two executable synthetic datasets and describe a paired Geoapify REST/MCP experiment across structured address search, road routing and route matrices. At 0.95 confidence the strict policy reduced false accepts from six of seven to two of seven in twelve authored spatial fixtures. Both remaining false accepts had matching address components and displaced coordinates. A versioned convenience sample of 24 public facilities across eight study areas supports a planned provider comparison. Point-placement error and source overlap limit interpretation. The public lab reproduces the synthetic comparisons in English, Swedish and Arabic.
+Automated mobility workflows often treat a successful geocoding response as verified pickup evidence. Car Care Geo separates the API response, address identity, positional agreement and business eligibility. We compare confidence-only and component-based acceptance using two executable synthetic datasets. At 0.95 confidence the strict policy reduced false accepts from six of seven to two of seven in twelve authored spatial fixtures. Both remaining false accepts had matching address components and displaced coordinates. A live Geoapify REST/MCP comparison completed 40 pairs using 24 public facilities across eight study areas. The interfaces agreed on 23 of 24 normalized geocoding lists and all recorded route and matrix costs. Point-placement error and source overlap limit interpretation. The public lab reproduces the synthetic comparisons in English, Swedish and Arabic.
 
 **Keywords** — geographic information quality, geocoding, address validation, route matrix, uncertainty, MCP.
 
@@ -63,7 +63,7 @@ The strict policy's zero false accepts in the truth table follow from the labels
 
 ### Paired provider results
 
-The test run stopped before calling Geoapify because its GitHub Actions environment did not receive the research credential. There are no live parity or accuracy observations from this attempt. Mocked contract tests and the synthetic studies completed successfully. No human-subject responses have been collected. [Verification record](verification.md).
+The local live run completed 24 geocoding, eight routing and eight matrix pairs. The normalized geocoding lists agreed in 23 of 24 cases. Each interface returned 14 of 24 first candidates matching all supplied components. First-candidate distances from the published reference points had a median of 19.46 m on each interface. All eight routes and 15 matrix cells gave equal estimated times and distances. Median paired latency differences, in the direction MCP minus REST, were 90.8 ms for geocoding, 95.5 ms for routing and 58.4 ms for matrices. No human-subject responses have been collected. [Live results and evidence](live-parity-results.md).
 
 ### Usability rehearsal
 

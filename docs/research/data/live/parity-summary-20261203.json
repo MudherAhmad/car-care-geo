@@ -1,0 +1,1357 @@
+{
+  "mode": "live",
+  "referenceSha256": "10fe8b300bc4344995ba312b38e5fd4e234e809c682187bd48264bfee80f4176",
+  "discovery": {
+    "status": "ok",
+    "value": {
+      "protocolVersion": "2025-06-18",
+      "requiredTools": [
+        "geocode_structured_address",
+        "calculate_route",
+        "calculate_route_matrix"
+      ]
+    },
+    "latencyMs": 1157.6322
+  },
+  "creditsObserved": null,
+  "deltaDirection": "MCP minus REST",
+  "all": {
+    "geocoding": {
+      "plannedPairs": 24,
+      "completedPairs": 24,
+      "statuses": {
+        "rest": {
+          "ok": 24
+        },
+        "mcp": {
+          "ok": 24
+        }
+      },
+      "pairedLatencyMsDelta": {
+        "n": 24,
+        "median": 90.77795000000333,
+        "p90": 1057.642200000002
+      },
+      "provider": {
+        "rest": {
+          "returnedCandidate": 24,
+          "validReferenceDistance": 24,
+          "allSuppliedComponentsMatch": 14,
+          "suppliedComponents": {
+            "street": 24,
+            "housenumber": 24,
+            "city": 24,
+            "postcode": 19,
+            "country_code": 24
+          },
+          "componentMissing": {
+            "street": 1,
+            "housenumber": 0,
+            "city": 0,
+            "postcode": 0,
+            "country_code": 0
+          },
+          "confidenceMissing": 0,
+          "withinMetres": {
+            "25": 14,
+            "50": 21,
+            "100": 23
+          },
+          "referenceDistanceMetres": {
+            "n": 24,
+            "median": 19.464074533174095,
+            "p90": 50.77788314644973
+          }
+        },
+        "mcp": {
+          "returnedCandidate": 24,
+          "validReferenceDistance": 24,
+          "allSuppliedComponentsMatch": 14,
+          "suppliedComponents": {
+            "street": 24,
+            "housenumber": 24,
+            "city": 24,
+            "postcode": 19,
+            "country_code": 24
+          },
+          "componentMissing": {
+            "street": 1,
+            "housenumber": 0,
+            "city": 0,
+            "postcode": 0,
+            "country_code": 0
+          },
+          "confidenceMissing": 0,
+          "withinMetres": {
+            "25": 14,
+            "50": 21,
+            "100": 23
+          },
+          "referenceDistanceMetres": {
+            "n": 24,
+            "median": 19.464074533174095,
+            "p90": 50.77788314644973
+          }
+        }
+      }
+    },
+    "routing": {
+      "plannedPairs": 8,
+      "completedPairs": 8,
+      "statuses": {
+        "rest": {
+          "ok": 8
+        },
+        "mcp": {
+          "ok": 8
+        }
+      },
+      "pairedLatencyMsDelta": {
+        "n": 8,
+        "median": 95.48040000000037,
+        "p90": 458.3978999999963
+      },
+      "roadCosts": {
+        "plannedEstimates": 8,
+        "usableRest": 8,
+        "usableMcp": 8,
+        "pairedDurationSecondsDelta": {
+          "n": 8,
+          "median": 0,
+          "p90": 0
+        },
+        "pairedDistanceMetresDelta": {
+          "n": 8,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    "matrix": {
+      "plannedPairs": 8,
+      "completedPairs": 8,
+      "statuses": {
+        "rest": {
+          "ok": 8
+        },
+        "mcp": {
+          "ok": 8
+        }
+      },
+      "pairedLatencyMsDelta": {
+        "n": 8,
+        "median": 58.37234999999782,
+        "p90": 329.1779999999999
+      },
+      "roadCosts": {
+        "plannedEstimates": 15,
+        "usableRest": 15,
+        "usableMcp": 15,
+        "pairedDurationSecondsDelta": {
+          "n": 15,
+          "median": 0,
+          "p90": 0
+        },
+        "pairedDistanceMetresDelta": {
+          "n": 15,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    }
+  },
+  "strata": [
+    {
+      "country": "fr",
+      "area": "Paris",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": 240.08560000000034,
+            "p90": 258.23739999999975
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 3,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 13.8533471345576,
+                "p90": 41.68378650892138
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 3,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 13.8533471345576,
+                "p90": 41.68378650892138
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 85.6255999999994,
+            "p90": 85.6255999999994
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 158.79640000000654,
+            "p90": 158.79640000000654
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "ca",
+      "area": "Toronto",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 4,
+          "completedPairs": 4,
+          "statuses": {
+            "rest": {
+              "ok": 4
+            },
+            "mcp": {
+              "ok": 4
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 4,
+            "median": 105.0638999999992,
+            "p90": 384.95150000000103
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 4,
+              "validReferenceDistance": 4,
+              "allSuppliedComponentsMatch": 4,
+              "suppliedComponents": {
+                "street": 4,
+                "housenumber": 4,
+                "city": 4,
+                "postcode": 4,
+                "country_code": 4
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 4,
+                "100": 4
+              },
+              "referenceDistanceMetres": {
+                "n": 4,
+                "median": 25.881859836688612,
+                "p90": 47.075253141696585
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 4,
+              "validReferenceDistance": 4,
+              "allSuppliedComponentsMatch": 4,
+              "suppliedComponents": {
+                "street": 4,
+                "housenumber": 4,
+                "city": 4,
+                "postcode": 4,
+                "country_code": 4
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 4,
+                "100": 4
+              },
+              "referenceDistanceMetres": {
+                "n": 4,
+                "median": 25.881859836688612,
+                "p90": 47.075253141696585
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 256.7366000000038,
+            "p90": 256.7366000000038
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": -4.655100000003586,
+            "p90": -4.655100000003586
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "us",
+      "area": "New York",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": 1114.937399999999,
+            "p90": 1313.7459999999992
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 2,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 3,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 0.3655169280267694,
+                "p90": 17.01484893092614
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 2,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 3,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 0.3655169280267694,
+                "p90": 17.01484893092614
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 105.33520000000135,
+            "p90": 105.33520000000135
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 151.57710000000952,
+            "p90": 151.57710000000952
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "sg",
+      "area": "Singapore",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": -72.97119999999995,
+            "p90": -50.1140000000014
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 3,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 14.480160840459224,
+                "p90": 25.944868357016457
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 3,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 14.480160840459224,
+                "p90": 25.944868357016457
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 458.3978999999963,
+            "p90": 458.3978999999963
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 329.1779999999999,
+            "p90": 329.1779999999999
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "au",
+      "area": "Casey",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": 81.00040000000445,
+            "p90": 201.94260000000213
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 1,
+                "50": 1,
+                "100": 2
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 50.77788314644973,
+                "p90": 110.00907523825077
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 1,
+                "50": 1,
+                "100": 2
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 50.77788314644973,
+                "p90": 110.00907523825077
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 46.39330000001064,
+            "p90": 46.39330000001064
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": -158.17979999999807,
+            "p90": -158.17979999999807
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "za",
+      "area": "Cape Town",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": 371.6077999999907,
+            "p90": 966.0465999999942
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 3.663993354776016,
+                "p90": 30.923850569803236
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 3,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 3,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 3.663993354776016,
+                "p90": 39.87676430813003
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 49.55130000000645,
+            "p90": 49.55130000000645
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": -9.546799999996438,
+            "p90": -9.546799999996438
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "ar",
+      "area": "Buenos Aires",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 3,
+          "completedPairs": 3,
+          "statuses": {
+            "rest": {
+              "ok": 3
+            },
+            "mcp": {
+              "ok": 3
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 3,
+            "median": -51.090400000000955,
+            "p90": 1057.642200000002
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 2,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 0,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 2,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 21.913300135422052,
+                "p90": 63.53100578864575
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 3,
+              "validReferenceDistance": 3,
+              "allSuppliedComponentsMatch": 2,
+              "suppliedComponents": {
+                "street": 3,
+                "housenumber": 3,
+                "city": 3,
+                "postcode": 0,
+                "country_code": 3
+              },
+              "componentMissing": {
+                "street": 0,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 2,
+                "50": 2,
+                "100": 3
+              },
+              "referenceDistanceMetres": {
+                "n": 3,
+                "median": 21.913300135422052,
+                "p90": 63.53100578864575
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 236.5234999999957,
+            "p90": 236.5234999999957
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": -53.541400000001886,
+            "p90": -53.541400000001886
+          },
+          "roadCosts": {
+            "plannedEstimates": 2,
+            "usableRest": 2,
+            "usableMcp": 2,
+            "pairedDurationSecondsDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 2,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "country": "se",
+      "area": "Göteborg",
+      "results": {
+        "geocoding": {
+          "plannedPairs": 2,
+          "completedPairs": 2,
+          "statuses": {
+            "rest": {
+              "ok": 2
+            },
+            "mcp": {
+              "ok": 2
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 2,
+            "median": 58.62029999999504,
+            "p90": 100.55550000000221
+          },
+          "provider": {
+            "rest": {
+              "returnedCandidate": 2,
+              "validReferenceDistance": 2,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 2,
+                "housenumber": 2,
+                "city": 2,
+                "postcode": 0,
+                "country_code": 2
+              },
+              "componentMissing": {
+                "street": 1,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 0,
+                "50": 2,
+                "100": 2
+              },
+              "referenceDistanceMetres": {
+                "n": 2,
+                "median": 36.53090301442746,
+                "p90": 36.61206022326184
+              }
+            },
+            "mcp": {
+              "returnedCandidate": 2,
+              "validReferenceDistance": 2,
+              "allSuppliedComponentsMatch": 0,
+              "suppliedComponents": {
+                "street": 2,
+                "housenumber": 2,
+                "city": 2,
+                "postcode": 0,
+                "country_code": 2
+              },
+              "componentMissing": {
+                "street": 1,
+                "housenumber": 0,
+                "city": 0,
+                "postcode": 0,
+                "country_code": 0
+              },
+              "confidenceMissing": 0,
+              "withinMetres": {
+                "25": 0,
+                "50": 2,
+                "100": 2
+              },
+              "referenceDistanceMetres": {
+                "n": 2,
+                "median": 36.53090301442746,
+                "p90": 36.61206022326184
+              }
+            }
+          }
+        },
+        "routing": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 45.314400000002934,
+            "p90": 45.314400000002934
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        },
+        "matrix": {
+          "plannedPairs": 1,
+          "completedPairs": 1,
+          "statuses": {
+            "rest": {
+              "ok": 1
+            },
+            "mcp": {
+              "ok": 1
+            }
+          },
+          "pairedLatencyMsDelta": {
+            "n": 1,
+            "median": 121.39979999999923,
+            "p90": 121.39979999999923
+          },
+          "roadCosts": {
+            "plannedEstimates": 1,
+            "usableRest": 1,
+            "usableMcp": 1,
+            "pairedDurationSecondsDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            },
+            "pairedDistanceMetresDelta": {
+              "n": 1,
+              "median": 0,
+              "p90": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

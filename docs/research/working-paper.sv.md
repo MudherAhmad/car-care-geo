@@ -8,7 +8,7 @@ Arbetsrapport · 3 december 2026
 
 ## Sammanfattning
 
-Vid fordonsservice med hämtning räcker ett lyckat geokodningsanrop inte som underlag för att godkänna en hämtplats. Car Care Geo skiljer mellan API-svar, adressens identitet, lägesöverensstämmelse och verksamhetens behörighetsregler. Vi jämför två godkännanderegler på två körbara, syntetiska datamängder. Vi beskriver också ett parat experiment med Geoapify REST och MCP för geokodning, ruttberäkning och restidsmatriser. Vid tröskeln 0,95 minskade antalet felaktiga godkännanden i tolv konstruerade positionsfall från sex till två av sju negativa fall. De två återstående felaktiga godkännandena hade överensstämmande adressdelar men förskjutna koordinater. En versionsbestämd referenssamling med 24 offentliga platser i åtta studieområden är förberedd för jämförelsen. Källornas lägesosäkerhet och möjliga överlapp begränsar tolkningen.
+Vid fordonsservice med hämtning räcker ett lyckat geokodningsanrop inte som underlag för att godkänna en hämtplats. Car Care Geo skiljer mellan API-svar, adressens identitet, lägesöverensstämmelse och verksamhetens behörighetsregler. Vi jämför två godkännanderegler på två körbara, syntetiska datamängder. Vid tröskeln 0,95 minskade antalet felaktiga godkännanden i tolv konstruerade positionsfall från sex till två av sju negativa fall. De två återstående felaktiga godkännandena hade överensstämmande adressdelar men förskjutna koordinater. Jämförelsen mellan Geoapify REST och MCP omfattade 40 slutförda par med 24 offentliga platser i åtta studieområden. Gränssnitten gav samma normaliserade kandidatlistor i 23 av 24 fall och samma registrerade rutt- och matriskostnader. Källornas lägesosäkerhet och möjliga överlapp begränsar tolkningen.
 
 ## 1. Problem och forskningsfråga
 
@@ -57,7 +57,11 @@ Resultat vid 0,95 konfidens:
 | Positionsfall, 12 fall | Enbart konfidens | 4 | 6 | 1 | 1 |
 | Positionsfall, 12 fall | Strikt | 3 | 2 | 5 | 2 |
 
-Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen. I positionsfallen avvisade den strikta regeln ytterligare ett korrekt fall. Två felaktiga fall med matchande adressdelar och giltiga men förskjutna koordinater godkändes fortfarande. GitHub Actions fick ingen forskningsnyckel vid det dokumenterade körförsöket. Den körningen producerade inga anrop till Geoapify och inga liveobservationer. Enkätförhandsvisningen samlar inte in svar. [Verifieringsprotokoll](verification.md).
+Noll felaktiga godkännanden i sanningstabellen följer av referensdefinitionen. I positionsfallen avvisade den strikta regeln ytterligare ett korrekt fall. Två felaktiga fall med matchande adressdelar och giltiga men förskjutna koordinater godkändes fortfarande.
+
+### Resultat från den parade jämförelsen
+
+Den lokala körningen slutförde 24 geokodningspar, åtta ruttpar och åtta matrispar. De normaliserade kandidatlistorna stämde överens i 23 av 24 fall. På båda gränssnitten matchade den första kandidaten alla inmatade adressdelar i 14 av 24 fall. Medianavståndet från den första kandidaten till den publicerade referenspunkten var 19,46 meter för båda gränssnitten. De åtta rutterna och de 15 matriscellerna gav samma uppskattade restider och avstånd. Medianen för de parade skillnaderna i svarstid, MCP minus REST, var 90,8 ms för geokodning, 95,5 ms för rutter och 58,4 ms för matriser. Inga deltagarsvar har samlats in. [Jämförelsens resultat och underlag](live-parity-results.md).
 
 ### Testkörning av användbarhetsstudien
 
