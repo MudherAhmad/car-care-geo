@@ -8,7 +8,7 @@ Geocoding interfaces surface plausible candidates, confidence measures and coord
 
 ## System
 
-The public browser application allows attendees to select and sweep thresholds over a 24-case truth table and a 12-case authored spatial fixture set. Each change updates an accessible confusion table and stacked count bars. A JSON export preserves the current dataset, threshold, scope and outcome counts. The interface supports English, Swedish and right-to-left Arabic. The associated questionnaire preview leaves responses on the page. A public reference browser exposes the 24-facility manifest and its eight study areas with links to publisher provenance.
+The public browser application allows attendees to select and sweep thresholds over a 24-case truth table and a 12-case authored spatial fixture set. Each change updates an accessible confusion table and stacked count bars. A JSON export preserves the current dataset, threshold, scope and outcome counts. The interface supports English, Swedish and right-to-left Arabic. The public questionnaire rehearsal retains its draft in the same tab without transmitting responses. A public reference browser exposes the 24-facility manifest and its eight study areas with links to publisher provenance.
 
 ## Demonstration sequence
 
@@ -31,7 +31,7 @@ The demonstration illustrates evaluation failure modes and reproducible evidence
 
 ## AI assistance
 
-ChatGPT assisted with research organization, implementation and drafting. The author is responsible for the study's methods, evidence and interpretation. The demo call does not specify a separate AI disclosure format. Confirm the instructions attached to the submission portal when it opens. [GIScience 2027 demo call](https://geods.github.io/GIScience2027/).
+ChatGPT assisted with research organization, implementation and drafting. The author is responsible for the study's methods, evidence and interpretation. The public demo call does not specify a separate AI disclosure format. GIScience directs proceedings authors to LIPIcs, whose publisher requires disclosure of substantive generative AI use. Confirm the instructions attached to the submission portal when it opens. [GIScience 2027 demo call](https://geods.github.io/GIScience2027/) · [LIPIcs policy](https://www.dagstuhl.de/publishing/series/details/LIPIcs).
 
 ## Materials
 

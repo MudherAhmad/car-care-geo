@@ -22,7 +22,11 @@ A historical case motivated the study. On 8 November 2026, the author recorded f
 
 Historical geocoding work distinguishes completeness, position and assignment to an administrative region. Parcel points, address points and street interpolation can agree on the textual address and place it differently. Recent research on noisy real-world inputs confirms the importance of accounting for missing responses and documentable reference lineage. Geospatial agent evaluations motivate recording the actual tool arguments, executed operation, and returned fields. Vehicle-routing studies motivate evaluating constraints and scheduling feasibility separately from point-to-point cost estimates. The [literature review](literature-review.md) links the source studies and states how each informed this design. The [Batch 2 review](batch-2-review.md) compares implementation patterns across all eleven program entries.
 
+Liang and colleagues (2019) compared app-indicated ride-hailing points with observed pickups. Fielbaum and colleagues (2021) treated pickup selection as an operational decision constrained by walking, routes and matching. Both motivate distinguishing the identity of an address from the pickup point a vehicle can use.
+
 ## 3. Methods
+
+The confidence-only rule uses the service score as its only acceptance condition. Component validation tests additional evidence for address identity. A score threshold and component agreement do not independently establish a correct pickup position.
 
 ### 3.1 Acceptance policies and synthetic fixtures
 
@@ -88,3 +92,7 @@ Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problem
 Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8).
 
 Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014).
+
+Liang, Y., Gao, S., Li, M., Kang, Y., and Rao, J. (2019). Analyzing the gap between ride-hailing location and pick-up location with geographical contexts. *ACM SIGSPATIAL Workshop on Ride-hailing Algorithms, Applications, and Systems*. [DOI](https://doi.org/10.1145/3357140.3365493).
+
+Fielbaum, A., Bai, X., and Alonso-Mora, J. (2021). On-demand ridesharing with optimized pick-up and drop-off walking locations. *Transportation Research Part C: Emerging Technologies*, 126, 103061. [DOI](https://doi.org/10.1016/j.trc.2021.103061).

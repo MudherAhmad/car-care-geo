@@ -1,12 +1,12 @@
 # Dissemination and CV
 
-Mudher Ahmad · 2026-12-02
+Mudher Ahmad · 2026-12-03
 
 ## Working paper for public deposit
 
 The author copy is available as three PDFs with a cumulative reference list, DOI links for cited studies, the synthetic result table and the AI-use disclosure. Each PDF is a working paper.
 
-[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.1).
+[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2). The revised papers include the planned failed-address recovery study, an expanded literature review, and the limits of the current empirical evidence.
 
 | Language | PDF | Editable source |
 |---|---|---|

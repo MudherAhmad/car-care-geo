@@ -20,7 +20,11 @@ Utgångspunkten var ett fall som författaren dokumenterade den 8 november 2026.
 
 Studier av geokodning behandlar träffgrad, positionsfel och geografisk tilldelning som olika mått. Två system kan hitta samma adress och ändå returnera olika koordinater om det ena utgår från en fastighet och det andra från en gatuinterpolering. Nyare riktmärken för verkliga, oregelbundna adresser visar varför tomma svar och precision efter en träff behöver redovisas var för sig. Studier av geografiska agenter motiverar också loggning av de faktiska parametrarna, det utförda verktygsanropet och vilka fält som returneras. Inom ruttplanering måste tillgänglighet, kapacitet och tidsfönster bedömas separat från körtiden mellan två punkter. [Litteraturöversikt](literature-review.md) · [Granskning av de elva projekten](batch-2-review.md).
 
+Liang med flera (2019) jämförde platser i en beställningsapp med observerade hämtplatser. Fielbaum med flera (2021) modellerade valet av hämtplats med hänsyn till gångavstånd, rutter och tilldelning. Båda studierna motiverar att skilja mellan adressens identitet och en plats där ett fordon kan hämta.
+
 ## 3. Metod
+
+Den enkla regeln utgår enbart från tjänstens konfidensvärde. Den strikta regeln prövar även belägg för adressens identitet. Värdet och adressdelarna ger tillsammans ingen oberoende kontroll av hämtplatsen.
 
 ### Regler och syntetiska fall
 
@@ -82,3 +86,7 @@ Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problem
 Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8).
 
 Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014).
+
+Liang, Y., Gao, S., Li, M., Kang, Y., and Rao, J. (2019). Analyzing the gap between ride-hailing location and pick-up location with geographical contexts. *ACM SIGSPATIAL Workshop on Ride-hailing Algorithms, Applications, and Systems*. [DOI](https://doi.org/10.1145/3357140.3365493).
+
+Fielbaum, A., Bai, X., and Alonso-Mora, J. (2021). On-demand ridesharing with optimized pick-up and drop-off walking locations. *Transportation Research Part C: Emerging Technologies*, 126, 103061. [DOI](https://doi.org/10.1016/j.trc.2021.103061).
