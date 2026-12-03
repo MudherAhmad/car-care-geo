@@ -79,3 +79,9 @@ The [revised working-paper release](https://github.com/MudherAhmad/car-care-geo/
 ## Pre-pilot facilitator materials and paper copyedit
 
 The [facilitator checklist](pre-pilot-checklist.md) specifies technical rehearsals with synthetic data, device and cognitive interviews in the three languages, and aggregate participant flow counts. The [analysis plan](survey-analysis-plan.md) distinguishes a confirmed timed-out trial from an unsubmitted session. The [working paper copyedit](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.4) applies the same definition in all three languages. The Arabic paper uses explicit decimal dots for live metrics and separate left-to-right runs for numeric cells. All published pages were visually inspected, including the Arabic results and references at desktop and narrow viewport widths. Physical-phone and volunteer sessions have yet to be conducted.
+
+## Pre-pilot clarification round
+
+The [facilitator checklist](pre-pilot-checklist.md) adds neutral follow-ups and retest criteria. The [cognitive interview form](pre-pilot-notes.md) is a per-volunteer template for separately recording comprehension and device observations. The rehearsal explains the finish action in A, the pending-review state in B and why the pin question is automatically inapplicable in A.
+
+In Chromium with an emulated phone viewport, synthetic AB rehearsals in all three languages verified the two task instructions, the disabled A pin question and its explanation, an editable B pin question, the pending-review message and zero response POST requests. The simulated DOM also passed the same-tab resume, timeout and private local retry and withdrawal exercises. The local suite passed 16 application tests, ten research checks and the TypeScript build. No physical phone or participant session was exercised in this round.

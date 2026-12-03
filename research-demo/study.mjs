@@ -176,7 +176,7 @@ function renderFollowup() {
   const text = labels();
   byId('taskStatus').textContent = active.outcome === 'timeout' ? text.timeout : active.pin === null ? text.unresolved : text.sent;
   const values = locales[record.locale].questions.map((_, index) => active.answers['q' + (index + 1)] ?? '');
-  const fixed = active.workflow === 'A' ? { q2: 'na' } : {};
+  const fixed = active.workflow === 'A' ? { q2: { value: 'na', explanation: text.pinNotApplicable } } : {};
   byId('taskQuestions').replaceChildren(...questionFields(locales[record.locale], record.locale, values, fixed));
   byId('save').textContent = record.trials.length === 0 ? text.save : text.done;
   show(followup, text.questionTitle);

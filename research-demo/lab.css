@@ -99,7 +99,7 @@ summary { cursor: pointer; color: var(--forest); font-weight: 650; }
 .reference-list { display: grid; gap: .55rem; padding-inline-start: 1.2rem; }
 .reference-list small { display: block; color: var(--muted); }
 .question { margin-block: 1rem; }
-.question select { font-weight: 400; }
+.question select, .question-explanation { font-weight: 400; }
 .links { display: grid; gap: .6rem; padding-inline-start: 1.15rem; }
 footer { padding-block: .4rem 1.8rem; }
 @media (max-width: 43rem) { .grid, .controls { grid-template-columns: 1fr; } }

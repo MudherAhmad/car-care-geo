@@ -2,7 +2,7 @@
 
 Mudher Ahmad · 2026-12-03
 
-الهدف فحص فهم التعليمات وخيارات الإجابة وسلوك المتصفح قبل دراسة الجدوى التي تستهدف 24 بالغًا. تشمل البروفة 3–4 متطوعين بإجمالي متحدث واحد على الأقل لكل لغة. دوّن إصدار النص ونوع الجهاز والمتصفح واللغة وترتيب AB أو BA دون أسماء أو عناوين. سجّل نتائج البروفة منفصلة عن بيانات الدراسة الرئيسة.
+الهدف فحص فهم التعليمات وخيارات الإجابة وسلوك المتصفح قبل دراسة الجدوى التي تستهدف 24 بالغًا. تشمل البروفة 3–4 متطوعين بإجمالي متحدث واحد على الأقل لكل لغة. استخدم [نموذج المقابلة المختصر](pre-pilot-notes.md) لكل متطوع. سجّل نتائج البروفة منفصلة عن بيانات الدراسة الرئيسة.
 
 ## قبل الجلسة
 
@@ -22,14 +22,26 @@ Mudher Ahmad · 2026-12-03
 
 | المحور | العربية | English | Svenska |
 |---|---|---|---|
-| فهم التعذّر والمراجعة | ماذا فهمت عندما تعذّر تأكيد العنوان؟ ماذا تتوقع بعد إرسال نقطة وصول السيارة للمراجعة؟ | What did you understand when the address could not be confirmed? What do you expect after sending a vehicle access point for review? | Vad förstod du när adressen inte gick att bekräfta? Vad tror du händer efter att du skickat bilens angöringsplats för granskning? |
+| فهم التعذّر والمراجعة | ماذا فهمت عندما تعذّر تأكيد العنوان؟ بعد إرسال نقطة وصول السيارة للمراجعة، ماذا تتوقع أن يحدث لطلب الاستلام؟ | What did you understand when the address could not be confirmed? After sending the vehicle access point for review, what would you expect to happen to your pickup request? | Vad förstod du när adressen inte gick att bekräfta? Vad tror du händer med din bokningsförfrågan efter att du skickat in bilens angöringsplats för granskning? |
 | سؤال الدبوس في A | ماذا يعني «لا ينطبق» هنا؟ كيف يختلف عن ترك السؤال بلا إجابة؟ | What does “not applicable” mean here? How is it different from leaving the question unanswered? | Vad betyder ”ej tillämpligt” här? Hur skiljer det sig från att lämna frågan obesvarad? |
 | درجات الإجابة | كيف تشرح الدرجة 3 بكلماتك؟ وما الفرق عندك بين 4 و5؟ | How would you describe response 3 in your own words? What is the difference between 4 and 5 for you? | Hur skulle du beskriva svarsalternativ 3 med egna ord? Vad skiljer 4 från 5 för dig? |
+| متابعة عند التردّد | ما الذي جعلك تختار هذه الدرجة بدلًا من المجاورة؟ وإذا كان شرح الفرق صعبًا، هل يمكنك إعطاء مثال تختار فيه 4 ومثال آخر تختار فيه 5؟ | What made you choose this option over the one next to it? If the difference is hard to put into words, can you give one example when you would choose 4 and another when you would choose 5? | Varför valde du det här alternativet framför det som ligger bredvid? Om skillnaden är svår att sätta ord på, kan du ge ett exempel när du skulle välja 4 och ett annat när du skulle välja 5? |
+
+## معايير التعديل وإعادة الاختبار
+
+| الإشارة في البروفة | الإجراء قبل الدعوة |
+|---|---|
+| يظن متطوّع أن اقتراح النقطة يؤكد الحجز، أو يعجز عن شرح ما يُحفظ وكيف ينسحب. | راجع الرسالة المعنية، ثم أعد اختبار فهمها باللغة المتأثرة. |
+| يعجز متطوّع عن إنهاء A أو العثور على زر الإرسال في B بسبب غموض الواجهة، أو يبحث أكثر من متطوّع عن دبوس في A. | عدّل تسمية الإجراء أو موضعه، ثم أعد اختبار الخطوة على هاتف وبعرض مماثل. |
+| يفهم متطوّع «لا ينطبق» كخطأ أو يخلطه بترك السؤال، أو تؤدي ترجمة خيار إلى اختيار درجة مختلفة للمعنى نفسه. | وثّق التعبير الملتبس، وراجع الصياغة مع المترجم، ثم أعد اختبار السؤال والدرجات المتأثرة. |
+| يتعطل حفظ المسودة أو الإرسال أو الانسحاب، أو يمنع ضغط المؤقت أكثر من متطوّع من متابعة المهمة. | أعد إنتاج الخلل تقنيًا أو راجع وضوح المؤقت مع المتطوّع. اختبر الإصلاح في الظروف نفسها. أي تعديل للمهلة يُوثّق ثم يُختبر قبل تثبيت البروتوكول. |
+
+أعد اختبار الخطوات المتأثرة بعد التصحيح. يمكن أن تكفي جلسة قصيرة لمشكلة محصورة في صياغة واحدة. إذا شمل الالتباس أكثر من لغة أو جهاز، أعد الاختبار في الحالات المتأثرة. هذه البروفة تكشف المشكلات المبكرة في الفهم والاستخدام.
 
 ## بعد الجلسة
 
 - [ ] تحقّق من السجلات الاصطناعية في مسار الميسّر. راجع وجود إيصال مؤكد للتسليم، وعدم التكرار، وفصل سجل الموافقة عن المهمات.
 - [ ] سجّل أعداد بدء المهمات والتسليم المؤكد والانسحاب الصريح قبل الإرسال وبعده والمغادرة بلا إرسال. راجع مهام A وB المفقودة على حدة. إذا ظهر انتهاء المهلة في المتصفح دون حفظ مؤكد، تبقى المهمة مفقودة في بيانات التحليل. يُستبعد الانسحاب من حساب النتائج ويظهر ضمن العدد الإجمالي للانسحابات.
-- [ ] راجع الملاحظات مع المترجمين. كرّر موضع الخلل بعد التعديل، وسجّل نسخة الأداة التي جرى اختبارها. وثّق قرار جاهزية الإطلاق بعد إغلاق مشكلات الفهم والتخزين واستكمال ترتيبات الدراسة الفعلية.
+- [ ] راجع الملاحظات مع المترجمين، وسجّل قرار كل حالة في نموذج المقابلة. وثّق جاهزية الإطلاق بعد إغلاق مشكلات الفهم والتخزين واستكمال ترتيبات الدراسة الفعلية.
 
 [دليل المشاركين](participant-guide.md) · [قواعد التحليل والأعداد](survey-analysis-plan.md) · [تجربة الهاتف بالعربية](https://car-care-geo-research.vercel.app/study.html?lang=ar) · [English](https://car-care-geo-research.vercel.app/study.html?lang=en) · [Svenska](https://car-care-geo-research.vercel.app/study.html?lang=sv)
