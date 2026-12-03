@@ -22,7 +22,7 @@
 
 قارن Liang وزملاؤه (٢٠١٩) بين المواقع التي يعرضها تطبيق طلب الرحلات ونقاط الاستلام المرصودة. ونمذج Fielbaum وزملاؤه (٢٠٢١) اختيار نقطة الصعود ضمن قيود المشي والمسار وتوزيع الركاب. يدعم البحثان التمييز بين هوية العنوان وموقع الاستلام الذي تستطيع المركبة بلوغه.
 
-## ٣. المنهج
+## ٣. المنهجية
 
 تعتمد قاعدة الثقة وحدها على درجة الخدمة، وتضيف القاعدة الصارمة أدلة من مكونات العنوان. ويظل موضع الاستلام بحاجة إلى تحقق مستقل حتى عند ارتفاع الثقة وتطابق المكونات.
 
@@ -44,6 +44,8 @@
 
 تستهدف الدراسة المخططة ٢٤ بالغًا، مع موازنة ترتيب الطريقتين AB وBA على عنوانين خياليين يتعذّر تأكيدهما. يُستخدم المسار A خطًا أساسًا سلوكيًا لقياس وقت إنهاء المهمة دون حل وفهم سبب التعذّر بحسب إفادة المشارك. في B يمكن إرسال نقطة استلام مقترحة للمراجعة اليدوية. المقياس الرئيس هو نسبة مهام B المسجّلة التي أُرسلت فيها نقطة الوصول الخيالية المحددة مسبقًا قبل انتهاء المهلة. تدخل الاختيارات الخاطئة والمهمات غير المحسومة والمنتهية بالوقت في المقام، وتُذكر المهمات المفقودة على حدة.
 
+يُحفظ سجل المهمتين عند تأكيد الإرسال النهائي. وتُسجَّل المغادرة أو فقدان الاتصال دون إرسال مؤكّد كمهمة مفقودة، ويُستبعد الزوج الناقص من التحليل المقترن. يدخل انتهاء المهلة في المقام عند حفظه ضمن رد مؤكّد. تُزال ردود المنسحبين من التحليل ويُذكر عدد الانسحابات في ملخّص تدفّق المشاركين.
+
 تبدأ مدة الـ٩٠ ثانية بعد قراءة التعليمات والضغط على البدء. استعادة الموقع باختيار نقطة غير متاحة في A بحكم التصميم. لذلك يُعرض فرق الاستعادة المقترن وفاصل إعادة المعاينة واختبار McNemar الدقيق ضمن تحليل الحساسية. نسجّل الوقت إلى الإرسال أو التوقف، والاستعانة بالتلميح، وخمس إجابات اختيارية لكل مهمة. ويُسجَّل سؤال الدبوس في A تلقائيًا «لا ينطبق». يستخدم مسار الجمع رمز جلسة عشوائيًا من ١٢ محرفًا سداسيًا عشريًا ويفصل جدول الموافقة عن الردود. يتيح رمز انسحاب مستقل حذف الرد خلال مدة الاحتفاظ. تُعرض النتائج في صورة جماعية. لم تُجمع بيانات مشاركين. [خطة التحليل كاملة](survey-analysis-plan.md).
 
 ## ٤. النتائج
@@ -63,13 +65,13 @@
 
 اكتملت المقارنة الحية في ٤٠ زوجًا عبر ٨٠ طلب مقارنة.
 
-| المهمة | الأزواج المكتملة | الاتفاق في النتائج المسجّلة | وسيط فرق زمن الاستجابة، MCP ناقص REST |
+| المهمة | الأزواج المكتملة | الاتفاق في النتائج المسجّلة | وسيط فرق الاستجابة بالمللي ثانية |
 |---|---:|---|---:|
-| الترميز الجغرافي | ٢٤/٢٤ | ٢٣/٢٤ قائمة مرتبة | ٩٠٫٨ مللي ثانية |
-| التوجيه | ٨/٨ | ٨/٨ تقديرات للزمن والمسافة | ٩٥٫٥ مللي ثانية |
-| مصفوفة المسارات | ٨/٨ | ١٥/١٥ خلية قابلة للمقارنة | ٥٨٫٤ مللي ثانية |
+| الترميز الجغرافي | 24/24 | 23 من 24 قائمة مرتبة | +90.8 |
+| التوجيه | 8/8 | 8 من 8 تقديرات للزمن والمسافة | +95.5 |
+| مصفوفة المسارات | 8/8 | 15 من 15 خلية قابلة للمقارنة | +58.4 |
 
-طابق المرشح الأول جميع مكوّنات العنوان المدخلة في ١٤ من ٢٤ حالة لكل واجهة. وبلغ وسيط المسافة عن النقطة المرجعية المنشورة ١٩٫٤٦ مترًا للواجهتين. كانت مكتبة Mowbray حالة الاختلاف الوحيدة بعد توحيد الحقول. أعادت REST مرشحين وأعادت MCP ثلاثة. بلغت مسافة المرشح الأول عن المرجع ٣٠٫٩٢ مترًا للأولى و٣٩٫٨٨ مترًا للثانية. لم يحدّد التشغيل سبب الاختلاف. [نتائج المقارنة وأدلتها](live-parity-results.md).
+يمثّل فرق الاستجابة زمن MCP مطروحًا منه زمن REST. طابق المرشح الأول جميع مكوّنات العنوان المدخلة في ١٤ من ٢٤ حالة لكل واجهة. وبلغ وسيط المسافة عن النقطة المرجعية المنشورة 19.46 مترًا للواجهتين. كانت مكتبة Mowbray حالة الاختلاف الوحيدة بعد توحيد الحقول. أعادت REST مرشحين وأعادت MCP ثلاثة. بلغت مسافة المرشح الأول عن المرجع 30.92 مترًا للأولى و39.88 مترًا للثانية. لم يحدّد التشغيل سبب الاختلاف. [نتائج المقارنة وأدلتها](live-parity-results.md).
 
 ### تجربة دراسة سهولة الاستخدام
 
@@ -91,16 +93,16 @@
 
 استند تناول خطأ الإحداثيات إلى أعمال Cayo وTalbot (٢٠٠٣) وZandbergen (٢٠٠٩). واستند الفصل بين إمكان الجدولة وكلفة المسار إلى Solomon (١٩٨٧). وأفاد عمل Bland وAltman (١٩٨٦) في اختيار الفروق المزدوجة، وعمل Beaton وزملائه (٢٠٠٠) في تخطيط مراجعة الترجمة.
 
-Cayo, M. R., and Talbot, T. O. (2003). Positional error in automated geocoding of residential addresses. *International Journal of Health Geographics*, 2, 10. [DOI](https://doi.org/10.1186/1476-072X-2-10).
+Cayo, M. R., and Talbot, T. O. (2003). Positional error in automated geocoding of residential addresses. *International Journal of Health Geographics*, 2, 10. [DOI](https://doi.org/10.1186/1476-072X-2-10)
 
-Zandbergen, P. A. (2009). Geocoding quality and implications for spatial analysis. *Geography Compass*, 3(2), 647-680. [DOI](https://doi.org/10.1111/j.1749-8198.2008.00205.x).
+Zandbergen, P. A. (2009). Geocoding quality and implications for spatial analysis. *Geography Compass*, 3(2), 647-680. [DOI](https://doi.org/10.1111/j.1749-8198.2008.00205.x)
 
-Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research*, 35(2), 254-265. [DOI](https://doi.org/10.1287/opre.35.2.254).
+Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research*, 35(2), 254-265. [DOI](https://doi.org/10.1287/opre.35.2.254)
 
-Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8).
+Bland, J. M., and Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, 327(8476), 307-310. [DOI](https://doi.org/10.1016/S0140-6736%2886%2990837-8)
 
-Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014).
+Beaton, D. E., Bombardier, C., Guillemin, F., and Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. *Spine*, 25(24), 3186-3191. [DOI](https://doi.org/10.1097/00007632-200012150-00014)
 
-Liang, Y., Gao, S., Li, M., Kang, Y., and Rao, J. (2019). Analyzing the gap between ride-hailing location and pick-up location with geographical contexts. *ACM SIGSPATIAL Workshop on Ride-hailing Algorithms, Applications, and Systems*. [DOI](https://doi.org/10.1145/3357140.3365493).
+Liang, Y., Gao, S., Li, M., Kang, Y., and Rao, J. (2019). Analyzing the gap between ride-hailing location and pick-up location with geographical contexts. *ACM SIGSPATIAL Workshop on Ride-hailing Algorithms, Applications, and Systems*. [DOI](https://doi.org/10.1145/3357140.3365493)
 
-Fielbaum, A., Bai, X., and Alonso-Mora, J. (2021). On-demand ridesharing with optimized pick-up and drop-off walking locations. *Transportation Research Part C: Emerging Technologies*, 126, 103061. [DOI](https://doi.org/10.1016/j.trc.2021.103061).
+Fielbaum, A., Bai, X., and Alonso-Mora, J. (2021). On-demand ridesharing with optimized pick-up and drop-off walking locations. *Transportation Research Part C: Emerging Technologies*, 126, 103061. [DOI](https://doi.org/10.1016/j.trc.2021.103061)

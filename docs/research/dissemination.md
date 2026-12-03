@@ -6,7 +6,7 @@ Mudher Ahmad · 2026-12-03
 
 The author copy is available as three PDFs with a cumulative reference list, DOI links for cited studies, the synthetic result table and the AI-use disclosure. Each PDF is a working paper.
 
-[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.3). The revised papers include the completed [live comparison](live-parity-results.md), the Mowbray observation, explicit limitations and the revised failed-address feasibility protocol. A [separate GIScience demo draft](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2) predates the live comparison.
+[Public PDF downloads and SHA-256 checksums](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.4). The revised papers include the completed [live comparison](live-parity-results.md), the Mowbray observation, explicit limitations and the failed-address feasibility protocol, including the treatment of missing and withdrawn trials. A [separate GIScience demo draft](https://github.com/MudherAhmad/car-care-geo/releases/tag/research-v2.0.2) predates the live comparison.
 
 | Language | PDF | Editable source |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 Mudher Ahmad · 2026-12-03 · Instrument version 2026-12-03
 
-Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.md). The [draft participant instructions](participant-guide.md) cover English, Swedish and Arabic.
+Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.md). The [draft participant instructions](participant-guide.md) cover English, Swedish and Arabic. Use the [facilitator checklist](pre-pilot-checklist.md) for cognitive interviews and session-flow counts.
 
 ## Design
 
@@ -23,7 +23,9 @@ The study targets recovery after failed address verification. Workflow A is a be
 
 Use the JSON report's `feasibility` field for the primary B estimate. Its `recordedTrials` and `correctlyRecovered` fields show the denominator and numerator. Report the four paired outcome counts and B-minus-A difference only as sensitivity material, with a 95% percentile interval from 2,000 fixed-seed participant resamples when at least two recorded pairs are available. The retained `sensitivity` field contains all pairs with two recorded trials. The legacy `primary` field requires two adjudicated outcomes and may be empty by design. A missing trial is unpaired. A timed-out task stays in the recorded analysis. The [exact McNemar test](https://stat.ethz.ch/CRAN/web/packages/exact2x2/vignettes/exactMcNemar.pdf) can appear in the sensitivity appendix, with the structural zero explicitly stated. The legacy paired median time estimate conditions on two correct tasks. The documented A workflow makes that contrast undefined, so the study reports elapsed times by workflow and outcome.
 
-Distinguish no answer from not applicable and show denominators for both. In workflow A, Q2 is automatically not applicable. The interface displays this value and the analysis excludes it from the applicable-item denominator. Report assistance, both outcomes and missing trials, and suppress exploratory locale and order tables if any nonempty group has fewer than five adjudicated pairs. The local collector receives finished submissions, so early starts and departures need separate facilitator flow counts. It exports the aggregate number of removed submissions without their trial data.
+Distinguish no answer from not applicable and show denominators for both. In workflow A, Q2 is automatically not applicable. The interface displays this value and the analysis excludes it from the applicable-item denominator. Report assistance, both outcomes and missing trials, and suppress exploratory locale and order tables if any nonempty group has fewer than five adjudicated pairs.
+
+The local collector receives the record at final submission. A timeout counts in the B denominator when its outcome is present in a confirmed submission. A closed tab or unresolved connection failure without confirmed submission leaves a missing trial, even if the device displayed a timeout. Review retained drafts and the receipt before classifying a technical interruption as a final departure. A recorded wrong selection, unresolved outcome or timeout counts as no recovery. Any pair with a missing trial is excluded from paired calculations. Remove explicitly withdrawn responses from all analysis and include only their aggregate flow count. The collector exports a count of withdrawn submitted records. The facilitator records early withdrawals and silent departures separately, without creating participant-level response records.
 
 ## Input and execution
 
