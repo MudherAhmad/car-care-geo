@@ -1,4 +1,4 @@
-export const instrumentVersion = '2026-12-03';
+export const instrumentVersion = '2026-12-03.1';
 export const consentVersion = '2026-12-03.2';
 export const scenarioIds = ['dock', 'courtyard'];
 export const trialLimitSeconds = 90;
@@ -20,6 +20,7 @@ export const studyLocales = {
     recovery: 'Choose a proposed pickup point on the diagram and send it for manual review. The address and booking stay unconfirmed.',
     finish: 'Finish unresolved', review: 'Send for review', alternate: 'Finish without a pin',
     pinGroup: 'Fictional site diagram', help: 'Show task hint', assistance: 'Hint used',
+    recoveryHint: 'Compare the details in the task with the two labels on the diagram before choosing.',
     questionTitle: 'Questions after this task', save: 'Save and continue', done: 'Complete rehearsal',
     timeout: 'The task time expired.', sent: 'The proposed pickup point is awaiting manual review. The address and booking stay unconfirmed.',
     pinNotApplicable: 'This workflow has no map pin, so this question does not apply.',
@@ -53,6 +54,7 @@ export const studyLocales = {
     recovery: 'Välj en föreslagen hämtplats i skissen och skicka den för manuell granskning. Adressen och bokningen är fortfarande obekräftade.',
     finish: 'Avsluta som olöst', review: 'Skicka för granskning', alternate: 'Avsluta utan kartnål',
     pinGroup: 'Skiss av den fiktiva platsen', help: 'Visa ledtråd', assistance: 'Ledtråd använd',
+    recoveryHint: 'Jämför detaljerna i uppgiften med de två platsnamnen i skissen innan du väljer.',
     questionTitle: 'Frågor efter uppgiften', save: 'Spara och fortsätt', done: 'Slutför testkörningen',
     timeout: 'Tiden för uppgiften tog slut.', sent: 'Den föreslagna hämtplatsen väntar på manuell granskning. Adressen och bokningen är fortfarande obekräftade.',
     pinNotApplicable: 'Den här metoden saknar kartnål, så frågan är inte tillämplig.',
@@ -86,6 +88,7 @@ export const studyLocales = {
     recovery: 'اختر نقطة استلام مقترحة من المخطط وأرسلها للمراجعة اليدوية. يبقى العنوان والحجز دون تأكيد.',
     finish: 'إنهاء من دون حل', review: 'إرسال للمراجعة', alternate: 'إنهاء من دون دبوس',
     pinGroup: 'مخطط للموقع الخيالي', help: 'إظهار تلميح', assistance: 'تم استخدام التلميح',
+    recoveryHint: 'قارن تفاصيل تعليمات المهمة بالوصف المكتوب بجانب كل نقطة على المخطط قبل الاختيار.',
     questionTitle: 'أسئلة بعد المهمة', save: 'احفظ وتابع', done: 'إكمال التجربة',
     timeout: 'انتهى الوقت المخصص للمهمة.', sent: 'نقطة الاستلام المقترحة بانتظار المراجعة اليدوية. يبقى العنوان والحجز دون تأكيد.',
     pinNotApplicable: 'هذه الطريقة لا تتضمن اختيار نقطة على الخريطة، لذلك لا ينطبق هذا السؤال.',

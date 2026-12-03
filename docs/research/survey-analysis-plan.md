@@ -1,6 +1,6 @@
 # Survey study analysis plan
 
-Mudher Ahmad · 2026-12-03 · Instrument version 2026-12-03
+Mudher Ahmad · 2026-12-03 · Instrument version 2026-12-03.1
 
 Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.md). The [draft participant instructions](participant-guide.md) cover English, Swedish and Arabic. Use the [facilitator checklist](pre-pilot-checklist.md) for cognitive interviews and session-flow counts.
 
@@ -8,7 +8,7 @@ Study instrument: [evaluation and questionnaire protocol](evaluation-and-survey.
 
 Use fictional venues and mock pickup tasks. Each consenting adult participant completes both workflows. Assign the order AB or BA in balanced blocks, using an equivalent address scenario per workflow. Ask the same versioned questions after each task in the participant's chosen study language. Bilingual reviewers should check meaning and ordinal anchors before a pilot.
 
-The [browser rehearsal](https://car-care-geo-research.vercel.app/study.html?lang=en) offers two fictional failed-address tasks. Workflow A stops with the address unresolved. Workflow B can attach a proposed location for review. The visitor reads each task before starting its 90-second clock. The timer, choices and draft responses resume after a same-tab reload when browser storage is available. The public file is labelled `synthetic`.
+The [browser rehearsal](https://car-care-geo-research.vercel.app/study.html?lang=en) offers two fictional failed-address tasks. Workflow A stops with the address unresolved. Workflow B can attach a proposed location for review. The visitor reads each task before starting its 90-second clock. The timer, choices and draft responses resume after a same-tab reload when browser storage is available. The B hint directs attention to the labels in the diagram and records help use. The public file is labelled `synthetic`.
 
 The study targets recovery after failed address verification. Workflow A is a behavioral baseline for completing or stopping an unresolved task. Workflow B offers a fictional access-point selection and submission for manual review. By design, A has a structural zero for successful pin recovery. A broader workflow comparison would need a separate confirmable scenario family. Freeze the task script, scoring, timing, counterbalance and wording before enrollment.
 

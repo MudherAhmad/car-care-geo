@@ -155,7 +155,7 @@ function renderTask() {
   const notice = document.createElement('p');
   notice.className = 'note';
   notice.setAttribute('role', 'status');
-  const showHint = () => { notice.textContent = text.assistance + ' · ' + (workflow === 'A' ? text.block : site.target); };
+  const showHint = () => { notice.textContent = text.assistance + ' · ' + (workflow === 'A' ? text.block : text.recoveryHint); };
   if (active.assisted) showHint();
   hint.addEventListener('click', () => {
     active.assisted = true;

@@ -87,3 +87,9 @@ The [facilitator checklist](pre-pilot-checklist.md) adds neutral follow-ups and 
 In Chromium with an emulated phone viewport, synthetic AB rehearsals in all three languages verified the two task instructions, the disabled A pin question and its explanation, an editable B pin question, the pending-review message and zero response POST requests. The simulated DOM also passed the same-tab resume, timeout and private local retry and withdrawal exercises. The local suite passed 16 application tests, ten research checks and the TypeScript build. No physical phone or participant session was exercised in this round.
 
 Vercel deployment `dpl_3VbEdUr3ZAYVkHoUL14bZ7WiyALb` reached READY. Anonymous HTTPS requests on the [public research alias](https://car-care-geo-research.vercel.app/) returned HTTP 200 and exact Git hashes for the ten public files at `4c0731ea17712baa9a3efc8015fd1e2fd8c1fa26`. The three-locale mobile viewport check also passed on the public alias. A synthetic POST to the collection route returned HTTP 404.
+
+## Translation and assignment rehearsal
+
+The [first-session checks](pre-pilot-readiness.md) link the two independent back-translation packets. Every one of the 16 entries in each packet was matched to its instrument text. This round did not obtain independent translations or verify encryption on the eventual collection device.
+
+Synthetic Chromium phone emulation completed all 12 combinations of language, AB/BA sequence and first fictional site. The checks confirmed that the B hint guides comparison of the labels and persists after reload, A stores Q2 as not applicable, an untouched B response stays missing, and both correct and incorrect B selections export and score as expected. All 16 application tests, ten research checks and the TypeScript build passed.
